@@ -434,9 +434,9 @@
 
   const CONFETTI_COLORS = ['#C59B5F', '#8C2F39', '#E6CFA8', '#D98E96', '#FFF8EE', '#B07B3C'];
   const TOAST_MESSAGES = [
-    'מזל טוב ליום הולדת 32 לילי! אוהבים אותך עד אינסוף 🥂',
-    'יום הולדת שמח למלכת הבית ולמנהיגת הכת! 🎉',
-    'לחיים ל-32 הכי יפות, מצחיקות ומושלמות שיש! ✨',
+    'מזל טוב ליום הולדת 32 לילי! מילה כבר צועקת ״גההההה״ 🎂🥂',
+    '״אוייייי, הנההההההה״ — מלכת הבית חוגגת 32! 🎉',
+    '״אמא אמא אמא אמא אמא״ — אוהבים אותך ״עוט צת צת״ ועד אינסוף! ✨',
   ];
   let toastIndex = 0;
 
@@ -535,6 +535,16 @@
 
   document.querySelectorAll('[data-confetti]').forEach((btn) => {
     btn.addEventListener('click', launchConfetti);
+  });
+
+  /* ========================================================================
+     MILLA'S GLOSSARY FLIP CARDS
+     ======================================================================== */
+  document.querySelectorAll('.flip-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const flipped = card.classList.toggle('is-flipped');
+      card.setAttribute('aria-pressed', String(flipped));
+    });
   });
 
   /* ========================================================================
