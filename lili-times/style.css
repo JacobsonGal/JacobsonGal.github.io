@@ -573,6 +573,40 @@ button {
   color: var(--ink);
 }
 
+.milla-reaction p + p {
+  margin-top: 4px;
+}
+
+.milla-quotes-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.milla-quotes-stack .milla-reaction {
+  margin-top: 0;
+}
+
+.milla-reaction-centered {
+  max-width: 460px;
+  margin: 26px auto 0;
+  text-align: center;
+  border-right: 1px solid var(--rule);
+  border-top: 3px solid var(--gold);
+}
+
+.closing-kicker {
+  padding-block: 36px 44px;
+  background: var(--paper-tinted);
+  border-top: 1px solid var(--rule);
+}
+
+.closing-kicker-card {
+  margin-top: 0;
+  padding: 18px 22px;
+}
+
 .cover-visuals {
   display: grid;
   grid-template-columns: 1fr;
@@ -747,126 +781,6 @@ button {
   gap: 24px;
   align-items: center;
   margin-bottom: 28px;
-}
-
-/* Milla Glossary Flip Cards */
-.milla-glossary {
-  margin-block: 34px;
-  padding: 26px 18px;
-  background: var(--paper-elevated);
-  border: 1px solid var(--rule);
-  border-top: 3px solid var(--accent);
-  box-shadow: var(--shadow-paper);
-}
-
-.glossary-header {
-  margin-bottom: 20px;
-}
-
-.headline-md {
-  margin: 0 0 6px;
-  font-family: var(--font-headline);
-  font-weight: 700;
-  font-size: clamp(1.38rem, 4.8vw, 1.85rem);
-  line-height: 1.2;
-  color: var(--ink);
-}
-
-.glossary-sub {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--ink-muted);
-}
-
-.glossary-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-.flip-card {
-  display: block;
-  width: 100%;
-  min-height: 122px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  perspective: 900px;
-  text-align: center;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.flip-card-inner {
-  position: relative;
-  display: block;
-  width: 100%;
-  min-height: 122px;
-  transform-style: preserve-3d;
-  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.flip-card.is-flipped .flip-card-inner {
-  transform: rotateY(180deg);
-}
-
-.flip-card-front,
-.flip-card-back {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 14px 14px;
-  border-radius: var(--radius-sm);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.flip-card-front {
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  color: var(--ink);
-  transition: border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.flip-card:hover .flip-card-front {
-  border-color: var(--accent);
-  box-shadow: 0 6px 18px rgba(22, 22, 22, 0.07);
-}
-
-.flip-card-back {
-  background: var(--ink);
-  border: 1px solid var(--gold);
-  color: var(--paper);
-  transform: rotateY(180deg);
-}
-
-.flip-word {
-  font-family: var(--font-headline);
-  font-weight: 900;
-  font-size: 1.24rem;
-  line-height: 1.25;
-  color: var(--accent);
-}
-
-.flip-hint {
-  font-size: 0.74rem;
-  color: var(--ink-muted);
-}
-
-.flip-meaning {
-  font-family: var(--font-headline);
-  font-weight: 700;
-  font-size: 1.22rem;
-  color: var(--gold);
-}
-
-.flip-note {
-  font-size: 0.8rem;
-  line-height: 1.45;
-  color: rgba(247, 243, 235, 0.9);
 }
 
 .cult-mosaic {
@@ -1303,19 +1217,6 @@ button {
     gap: 16px;
   }
 
-  .milla-glossary {
-    padding: 32px 28px;
-  }
-
-  .glossary-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
-
-  .flip-card-wide {
-    grid-column: 1 / -1;
-  }
-
   .letter-card {
     padding: 52px 48px;
   }
@@ -1363,10 +1264,6 @@ button {
   .cult-lead {
     grid-template-columns: 0.95fr 1.05fr;
     gap: 40px;
-  }
-
-  .glossary-grid {
-    grid-template-columns: repeat(3, 1fr);
   }
 
   .gallery-grid {
