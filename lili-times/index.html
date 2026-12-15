@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>THE LILI TIMES — מהדורת יום הולדת 32</title>
+  <meta name="description" content="מהדורת יום הולדת 32 מיוחדת לליאת (לילי) יעקבסון • יום ראשון, 20 בדצמבר 2026 • גיליון אספנים" />
+  <meta property="og:title" content="THE LILI TIMES — מהדורת יום הולדת 32" />
+  <meta property="og:description" content="גיליון אספנים חגיגי ליום הולדת 32 של לילי — משוגעת, מצחיקה, כיפית והאישה המושלמת." />
+  <meta property="og:image" content="photos/18.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#F7F3EB" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Reading Progress Hairline -->
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Celebration Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Newspaper Masthead -->
+  <header class="masthead" id="top">
+    <div class="container">
+      <div class="edition-meta">
+        <span>גיליון אספנים מס׳ 32</span>
+        <span class="edition-url" dir="ltr">www.lozminabatelefon.com</span>
+        <span>מחיר: משלוח מ-Alo</span>
+      </div>
+
+      <div class="masthead-title-wrap">
+        <h1 class="masthead-title" dir="ltr">THE LILI TIMES</h1>
+        <p class="masthead-subtitle">
+          מהדורת יום הולדת 32 מיוחדת
+          <span class="dot" aria-hidden="true">•</span>
+          יום ראשון, 20 בדצמבר 2026
+          <span class="dot" aria-hidden="true">•</span>
+          גיליון אספנים
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Newspaper Section Navigation -->
+  <nav class="section-nav" aria-label="מדורי העיתון">
+    <div class="container">
+      <ul class="section-nav-list">
+        <li><a href="#cover" class="nav-link active">כתבת שער</a></li>
+        <li><a href="#shopping" class="nav-link">תחקיר שופינג</a></li>
+        <li><a href="#ultrasound" class="nav-link">מבזק שישי</a></li>
+        <li><a href="#balabusta" class="nav-link">הבלבוסטה</a></li>
+        <li><a href="#cult" class="nav-link">הכת של אמא</a></li>
+        <li><a href="#letter" class="nav-link">מכתב מגל</a></li>
+        <li><a href="#gallery" class="nav-link">גלריית הרגעים</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- SECTION 1: COVER STORY -->
+    <section id="cover" class="editorial-section cover-section">
+      <div class="container">
+        <div class="cover-grid">
+          <div class="cover-copy reveal">
+            <div class="kicker">כתבת שער • מהדורת יום הולדת 32</div>
+            <h2 class="headline-xl">לילי בת 32: משוגעת, מצחיקה, כיפית — והאישה המושלמת</h2>
+            <p class="deck">
+              במלאת 32 שנה למלכת הבית, מערכת העיתון יוצאת בגיליון חגיגי וחד-פעמי: איך אישה אחת מצליחה להצחיק עד דמעות, להקים כת ביתית מפוארת, לנהל שלוש עגלות קניות במקביל, לבשל סירים של סבתא — ולהישאר האדם הכי אהוב בעולם.
+            </p>
+            <div class="byline">
+              <span>מאת העורך הראשי (גל)</span>
+              <span class="sep">|</span>
+              <span>צילום: אלבום הבית ואגם גארדה</span>
+            </div>
+
+            <div class="milla-reaction">
+              <span class="milla-reaction-tag">מילה אומרת</span>
+              <p>״עוט צת צת״ — מילה</p>
+            </div>
+
+            <div class="cover-actions">
+              <button type="button" class="btn-celebrate" data-confetti="hero">
+                לחצי לחגיגת 32 🎉
+              </button>
+              <a href="#letter" class="btn-secondary">למכתב האישי מגל ↓</a>
+            </div>
+          </div>
+
+          <div class="cover-visuals reveal">
+            <figure class="photo-frame photo-hero-main">
+              <img
+                src="photos/18.jpg"
+                alt="לילי ומילה באגם גארדה עם כובע רחב שוליים"
+                style="object-position: center 15%;"
+                data-lightbox
+                data-caption="אגם גארדה, איטליה: שיק איטלקי, חיוך של מיליון דולר ומילה בצמוד — תמונת השער של השנה."
+              />
+              <figcaption>
+                <span class="cap-tag">שער הגיליון</span>
+                אגם גארדה: כובע, חיוך ומילה על הידיים — לילי בשיאה.
+              </figcaption>
+            </figure>
+
+            <figure class="photo-frame photo-hero-inset">
+              <img
+                src="photos/03.jpg"
+                alt="גל, לילי ומילה על שפת אגם גארדה מול ההרים"
+                style="object-position: center 50%;"
+                data-lightbox
+                data-caption="המשפחה הקטנה על קו המים בגארדה — הצוות המלא של גיליון 32."
+              />
+              <figcaption>המשלחת המשפחתית המלאה מול הרי גארדה.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LILI METER / EDITORIAL STATS STRIP -->
+    <section class="stats-strip reveal" aria-label="מדד לילי">
+      <div class="container">
+        <div class="stats-header">
+          <span class="stats-title">מדד לילי הרשמי</span>
+          <span class="stats-sub">נתוני אמת שנאספו לאורך שנת 2026</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value" dir="ltr">3%</div>
+            <div class="stat-label">זמינות בוואטסאפ ובטלפון</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" dir="ltr">∞</div>
+            <div class="stat-label">משלוחים בדרך מ-Shein, Alo ו-Next</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" dir="ltr">100%</div>
+            <div class="stat-label">אולטרסאונדים בימי שישי</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" dir="ltr">11/10</div>
+            <div class="stat-label">רמת בלבוסטה ובישול סירים</div>
+          </div>
+          <div class="stat-item stat-item-accent">
+            <div class="stat-value">אינסוף</div>
+            <div class="stat-label">אהבה של גל, מילה ופיץ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SHOPPING & UNREACHABLE INVESTIGATION -->
+    <section id="shopping" class="editorial-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="kicker">תחקיר מיוחד • מדור צרכנות ותקשורת</div>
+          <h2 class="headline-lg">לא זמינה לעולם, אבל העגלה ב-Shein, Alo ו-Next תמיד מוכנה להזמנה</h2>
+          <div class="byline">
+            <span>מאת כתבנו לענייני שיחות שלא נענו</span>
+            <span class="sep">|</span>
+            <span>זמן תגובה ממוצע: 3–5 ימי עסקים</span>
+          </div>
+        </div>
+
+        <div class="article-split reveal">
+          <div class="article-body">
+            <p class="dropcap">
+              תעלומה רפואית-טכנולוגית ממשיכה להסעיר את מקורביה של לילי: כיצד ייתכן שאדם שאינו עונה לטלפון, מפספס שיחות דחופות ומותיר הודעות וואטסאפ על ״נראה לאחרונה״ במשך שעות ארוכות — מחזיק בזמני תגובה של סוחר בורסה כשנפתח סייל ב-<span dir="ltr">Alo Yoga</span> או כשחוזרת מידה ל-<span dir="ltr">Next</span>?
+            </p>
+            <p>
+              ממצאי התחקיר שלנו חד-משמעיים: לילי אולי ״לא ליד הטלפון״ כשמתקשרים אליה, אבל האצבע שלה נמצאת 24/7 בסיור מקצועי ומדויק בין <span dir="ltr">Shein</span>, <span dir="ltr">Alo</span> ו-<span dir="ltr">Next</span>. התוצאה? מילה היא הפעוטה הכי מתוקתקת במזרח התיכון, ללילי יש אאוטפיט לכל אירוע (וגם לסתם ערב בסלון עם פחית גולדסטאר), והשליח של הדואר כבר יודע את קוד הכניסה לבניין בעל פה.
+            </p>
+
+            <blockquote class="pull-quote">
+              ״אם לא עניתי לך ארבע שעות, אל תיבהל — פשוט הייתי באמצע להרכיב למילה לוק לחורף ולבדוק אם הטייץ בנייבי חזר למלאי.״
+            </blockquote>
+
+            <div class="fact-box">
+              <div class="fact-box-title">מדריך להשגת לילי בטלפון</div>
+              <ul>
+                <li><strong>שיחה רגילה:</strong> סיכוי הצלחה של 4%.</li>
+                <li><strong>הודעת ״חייב אותך דחוף״:</strong> תיקרא מחר בבוקר.</li>
+                <li><strong>הודעת ״הגיעה חבילה מ-Next״:</strong> מענה תוך 1.8 שניות.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="article-media">
+            <figure class="photo-frame photo-square">
+              <img
+                src="photos/45.jpg"
+                alt="לילי בסט Alo Yoga כחול נייבי שותה פחית גולדסטאר ליד גל"
+                loading="lazy"
+                style="object-position: center top;"
+                data-lightbox
+                data-caption="השילוב האייקוני של השנה: סט נייבי מדוגם של Alo Yoga ופחית גולדסטאר קרה. קלאס עם נשמה."
+              />
+              <figcaption>
+                <span class="cap-tag">תמונת התחקיר</span>
+                סט נייבי של <span dir="ltr">Alo Yoga</span> + פחית גולדסטאר: האיזון המושלם בין לוס אנג׳לס לתל אביב.
+              </figcaption>
+            </figure>
+
+            <div class="mini-photo-trio">
+              <figure class="photo-frame photo-portrait-sm">
+                <img
+                  src="photos/28.jpg"
+                  alt="לילי בלוק חום ואגז ליד הטסלה השחורה עם מילה"
+                  loading="lazy"
+                  style="object-position: center 20%;"
+                  data-lightbox
+                  data-caption="לוק חום מושלם + UGGs + מילה תואמת ליד הטסלה — תוצאות מערכת הרכש."
+                />
+                <figcaption>לוק חורף מדוגם ליד הטסלה.</figcaption>
+              </figure>
+              <figure class="photo-frame photo-portrait-sm">
+                <img
+                  src="photos/44.jpg"
+                  alt="סלפי מעלית, לילי בשמלת סריג פסים כתומה וגל במבט רציני"
+                  loading="lazy"
+                  style="object-position: center 20%;"
+                  data-lightbox
+                  data-caption="סלפי מעלית קלאסי: לילי בשיא הסטייל, גל בתפקיד המאבטח הרציני."
+                />
+                <figcaption>בדיקת אאוטפיט במעלית.</figcaption>
+              </figure>
+              <figure class="photo-frame photo-portrait-sm">
+                <img
+                  src="photos/35.jpg"
+                  alt="סלפי מראה במלון באאוטפיטים בהירים בגווני שמנת"
+                  loading="lazy"
+                  style="object-position: center 20%;"
+                  data-lightbox
+                  data-caption="גווני שמנת מדויקים — כשלילי מתלבשת, גם המראה מתרגשת."
+                />
+                <figcaption>שיק נקי בגווני שמנת.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FRIDAY ULTRASOUND BULLETIN -->
+    <section id="ultrasound" class="editorial-section section-tinted">
+      <div class="container">
+        <div class="bulletin-banner reveal">
+          <span class="bulletin-badge">מבזק שישי קבוע</span>
+          <span class="bulletin-meta">מתפרסם מדי יום שישי בבוקר • מהדורת החרדות החמודה בהיסטוריה</span>
+        </div>
+
+        <div class="section-header reveal">
+          <h2 class="headline-lg">שוב באולטרסאונד: מהדורת החרדות החמודה בהיסטוריה</h2>
+          <p class="deck">
+            בזמן שעם ישראל קונה חלות ופרחים לשבת, ללילי יש מסורת שישי משלה: ביקור שבועי רגוע (בערך) בחדר האולטרסאונד, רק כדי להיות בטוחה במאה אלף אחוז שהכול מושלם.
+          </p>
+        </div>
+
+        <div class="ultrasound-layout reveal">
+          <figure class="photo-frame photo-feature-tall">
+            <img
+              src="photos/43.jpg"
+              alt="צילומי הריון מצחיקים: גל בועט בצחוק לכיוון הבטן ולילי מתפוצצת מצחוק"
+              loading="lazy"
+              style="object-position: center 35%;"
+              data-lightbox
+              data-caption="תיעוד נדיר מהשטח: אפילו בצילומי הריון אנחנו לא מסוגלים להיות רציניים ליותר משתי שניות."
+            />
+            <figcaption>
+              <span class="cap-tag">תיעוד חריג</span>
+              צילומי הריון גרסת לילי וגל: אפס פוזה, מאה אחוז צחוק.
+            </figcaption>
+          </figure>
+
+          <div class="ultrasound-right">
+            <div class="article-body">
+              <p>
+                אומרים שכל היריון מביא איתו התרגשות — אצל לילי הוא הביא גם מנוי <span dir="ltr">VIP</span> קבוע ליום שישי בבוקר אצל הטכנאית. כל תזוזה קטנה (או שלוש דקות של שקט) הופכת מיד לתחקיר גוגל מעמיק ולמשפט האלמותי: <strong>״בוא נקפוץ רק לבדוק שהכול בסדר, שתי דקות ואנחנו בקפה״</strong>.
+              </p>
+              <p>
+                והאמת? אין דבר יותר חמוד ומרגש מהלב הענק והדואג שלך. החרדה הקטנה הזאת של ימי שישי היא פשוט אהבה אינסופית שכבר מתפוצצת עוד לפני שהפגישה הראשונה בכלל קרתה — ואיכשהו, תוך כדי כל זה, הצלחת גם לעלות על חליפת מרוצים של <span dir="ltr">Speed Racer</span> ולהיראות כמו כוכבת הוליוודית.
+              </p>
+            </div>
+
+            <div class="ultrasound-trio">
+              <figure class="photo-frame photo-portrait-sm">
+                <img
+                  src="photos/40.jpg"
+                  alt="צילום הריון אמנותי בשחור-לבן על הסלעים, צוחקים יחד"
+                  loading="lazy"
+                  style="object-position: center 25%;"
+                  data-lightbox
+                  data-caption="שחור-לבן על הסלעים: הצחוק הזה ששווה את כל החרדות של יום שישי."
+                />
+                <figcaption>רגעי נחת (ושחור-לבן) בין אולטרסאונד לאולטרסאונד.</figcaption>
+              </figure>
+              <figure class="photo-frame photo-portrait-sm">
+                <img
+                  src="photos/42.jpg"
+                  alt="צילום הריון בשעת זהב, לילי וגל צוחקים ומחזיקים את הבטן"
+                  loading="lazy"
+                  style="object-position: center 25%;"
+                  data-lightbox
+                  data-caption="שעת זהב, אור רך והחיוך הכי קורן שיש."
+                />
+                <figcaption>שעת זהב והלב שכבר מלא.</figcaption>
+              </figure>
+              <figure class="photo-frame photo-portrait-sm">
+                <img
+                  src="photos/39.jpg"
+                  alt="חליפות מרוצים אדומות-שחורות של Speed Racer בלילה עם בטן הריונית"
+                  loading="lazy"
+                  style="object-position: center 25%;"
+                  data-lightbox
+                  data-caption="Speed Racer בהריון: גם עם בטן, לילי לוקחת מקום ראשון בכל פורים."
+                />
+                <figcaption>חליפות <span dir="ltr">Speed Racer</span> — דוהרים לחדר לידה.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THE SPACEY BALABUSTA -->
+    <section id="balabusta" class="editorial-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="kicker">דיווח שטח מהבית • לייף סטייל ועייפות כרונית</div>
+          <h2 class="headline-lg">הבלבוסטה שמבשלת סירים, מנקה ומפרקת את הבית — ונרדמת עם ריר והטלפון דולק</h2>
+          <div class="byline">
+            <span>דיווח חי מסלון הבית וממושב הנוסע בטסלה</span>
+            <span class="sep">|</span>
+            <span>סטטוס סוללה: 1%</span>
+          </div>
+        </div>
+
+        <div class="article-split article-split-reverse reveal">
+          <div class="article-body">
+            <p class="dropcap">
+              מצד אחד — מעופפת בקטע הכי חמוד, תמים ומצחיק שאפשר לדמיין. מצד שני — <strong>בלבוסטה על סטרואידים</strong>. ביום אחד היא מסוגלת להעמיד סירים שמספיקים לגדוד, לנקות, לסדר, להפוך ולפרק חצי בית רק כדי שיהיה מבריק, ולדאוג שלכולם יהיה הכול מסודר עד הפרט האחרון.
+            </p>
+            <p>
+              ואז מגיע השלב האהוב על המערכת — שלב כיבוי המערכות הפתאומי. שנייה אחת היא עוד גוללת בטלפון ומתכננת את הסיר של מחר, ושנייה אחר כך? גמורה מעייפות, נרדמת במקום עם פה פתוח, טיפת ריר פוטוגנית והטלפון עדיין דולק ביד ומנגן סרטונים לתקרה.
+            </p>
+
+            <blockquote class="pull-quote">
+              ״אני לא ישנה, אני רק עוצמת עיניים לשנייה...״ — לילי, 45 דקות לפני נחירה עדינה במושב ליד הנהג.
+            </blockquote>
+
+            <div class="milla-quotes-stack">
+              <div class="milla-reaction">
+                <span class="milla-reaction-tag">מילה אומרת</span>
+                <p>״עוט עוף״ — מילה</p>
+              </div>
+              <div class="milla-reaction">
+                <span class="milla-reaction-tag">מילה אומרת</span>
+                <p>״אמ אמ״ — מילה</p>
+              </div>
+              <div class="milla-reaction">
+                <span class="milla-reaction-tag">מילה אומרת</span>
+                <p>״אוייייי, הנההההההה״ — מילה</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="article-media">
+            <figure class="photo-frame photo-tesla">
+              <img
+                src="photos/22.jpg"
+                alt="התמונה האייקונית בטסלה: לילי ישנה עם פה פתוח ומילה ישנה מאחור בזמן שגל מצלם סלפי"
+                loading="lazy"
+                style="object-position: center 45%;"
+                data-lightbox
+                data-caption="תמונת העשור בטסלה: 100% כיבוי מערכות סינכרוני של אמא ובת. גל נהנה מהשקט ומנציח לדורות."
+              />
+              <figcaption>
+                <span class="cap-tag">תיעוד בלעדי</span>
+                מושב הנוסע בטסלה: כשסוללת הבלבוסטה יורדת לאפס (בסנכרון מושלם עם מילה).
+              </figcaption>
+            </figure>
+
+            <div class="mini-photo-trio">
+              <figure class="photo-frame photo-portrait-sm">
+                <img
+                  src="photos/15.jpg"
+                  alt="טיול שקיעה בשכונה, לילי בפליז שמנת אוברסייז במבט מעופף ועייף עם מילה"
+                  loading="lazy"
+                  style="object-position: center 20%;"
+                  data-lightbox
+                  data-caption="טיול שקיעה בשכונה: לילי במוד מעופף-אבל-שיק, מילה מובילה את הדרך."
+                />
+                <figcaption>מוד מעופף של שעת שקיעה.</figcaption>
+              </figure>
+              <figure class="photo-frame photo-portrait-sm">
+                <img
+                  src="photos/19.jpg"
+                  alt="סלפי במיטה, לילי אוכלת קרקר ועושה פרצוף מצחיק עם מילה"
+                  loading="lazy"
+                  style="object-position: center 20%;"
+                  data-lightbox
+                  data-caption="קרקר במיטה ופרצופים עם מילה — הבידור הכי טוב בעיר."
+                />
+                <figcaption>רגע לפני כיבוי אורות (עם קרקר).</figcaption>
+              </figure>
+              <figure class="photo-frame photo-portrait-sm">
+                <img
+                  src="photos/02.jpg"
+                  alt="מעלית בחלוקי ספא כחולים, לילי מוציאה לשון ומילה מציצה למטה"
+                  loading="lazy"
+                  style="object-position: center 20%;"
+                  data-lightbox
+                  data-caption="חלוקי ספא כחולים ולשון בחוץ — מגיע לבלבוסטה קצת מנוחה."
+                />
+                <figcaption>יום חופש רשמי בחלוקי ספא.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MOM'S CULT -->
+    <section id="cult" class="editorial-section section-tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="kicker">חשיפה בלעדית • מגזין סוף השבוע</div>
+          <h2 class="headline-lg">הכת של אמא: גננת, אמא ומנהיגת כת עם שני מאמינים נאמנים</h2>
+          <div class="byline">
+            <span>מאת הכתב לענייני כתות משפחתיות</span>
+            <span class="sep">|</span>
+            <span>חברי הכת הרשומים: מילה ופיץ (וגל בתפקיד המממן)</span>
+          </div>
+        </div>
+
+        <div class="cult-lead reveal">
+          <figure class="photo-frame photo-cult-hero">
+            <img
+              src="photos/23.jpg"
+              alt="לילי ומילה בבנדנות תואמות צוחקות על הרצפה עם פיץ ברקע"
+              loading="lazy"
+              style="object-position: center 20%;"
+              data-lightbox
+              data-caption="הוכחה מצולמת לקיום הכת: בנדנות תואמות, מילה במבט של מאמינה אדוקה, ופיץ שומר על העורף."
+            />
+            <figcaption>
+              <span class="cap-tag">ראיה מס׳ 1</span>
+              התלבושת הרשמית של הכת: בנדנות תואמות, צחוק מתגלגל ופיץ בכוננות מאחור.
+            </figcaption>
+          </figure>
+
+          <div class="article-body cult-copy">
+            <p class="dropcap">
+              אם חשבתם שאמא רגילה רק מכינה כריכים ומקריאה סיפורים — לא פגשתם את לילי. היא שילוב נדיר ובלתי אפשרי של האמא הכי טובה בעולם, הגננת הכי יצירתית בשכונה, ומנהיגת כת כריזמטית במיוחד שמצליחה לסחוף אחריה שני מאמינים אדוקים לכל חדר בבית: <strong>מילה ופיץ</strong>.
+            </p>
+            <p>
+              מילה לא זזה ממנה סנטימטר, מעתיקה כל מבט, כל כובע וכל קרדיגן לבבות; ופיץ? פיץ הוא שומר הראש הנאמן שלה עוד מהיום הראשון, מלווה כל צעד בבית כאילו מדובר במשלחת מלכותית.
+            </p>
+            <p>
+              בין ״אווירון״ על הדשא בפארק, הנפות לגובה בבריכה, קרטינג במהירות מופרזת וטיולים בשדות פרגים — לילי הופכת כל יום רגיל לחגיגת ילדות שאי אפשר לשכוח. אם ככה נראית כת, תרשמו אותנו למנוי לכל החיים.
+            </p>
+
+            <div class="milla-reaction">
+              <span class="milla-reaction-tag">מילה אומרת</span>
+              <p>״אמא אמא אמא אמא אמא״ — מילה</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cult-mosaic reveal">
+          <figure class="photo-frame photo-mosaic-item">
+            <img
+              src="photos/08.jpg"
+              alt="כל הארבעה במרפסת בלבן, מילה מחבקת את פיץ ומחייכת"
+              loading="lazy"
+              style="object-position: center 25%;"
+              data-lightbox
+              data-caption="כינוס פסגה של כל הארבעה בלבן — מילה ופיץ ברגע של אחווה."
+            />
+            <figcaption>כינוס פסגה מלא במרפסת: לילי, גל, מילה ופיץ.</figcaption>
+          </figure>
+
+          <figure class="photo-frame photo-mosaic-item">
+            <img
+              src="photos/36.jpg"
+              alt="סלפי מול המראה עם הכיתוב Liat & gal, מילה התינוקת ופיץ"
+              loading="lazy"
+              style="object-position: center 20%;"
+              data-lightbox
+              data-caption="המראה המפורסמת של Liat & gal — עוד כשמילה הייתה פיצית ופיץ בדק מי המתחרה החדשה."
+            />
+            <figcaption>המראה של <span dir="ltr">Liat &amp; gal</span>: הימים הראשונים של הכת.</figcaption>
+          </figure>
+
+          <figure class="photo-frame photo-mosaic-item">
+            <img
+              src="photos/16.jpg"
+              alt="לילי שוכבת על שמיכת פיקניק בפארק ומרימה את מילה כמו אווירון"
+              loading="lazy"
+              style="object-position: center 30%;"
+              data-lightbox
+              data-caption="חברת התעופה ״לילי איירליינס״ — טיסות אווירון ישירות על הדשא."
+            />
+            <figcaption>לילי איירליינס: המראה מוצלחת בפארק.</figcaption>
+          </figure>
+
+          <figure class="photo-frame photo-mosaic-item">
+            <img
+              src="photos/17.jpg"
+              alt="לילי מרימה את מילה גבוה באוויר בבריכה וצוחקות"
+              loading="lazy"
+              style="object-position: center 25%;"
+              data-lightbox
+              data-caption="הנפה אולימפית בבריכה — האמא הכי כיפית שיש."
+            />
+            <figcaption>שיא אולימפי בבריכה.</figcaption>
+          </figure>
+
+          <figure class="photo-frame photo-mosaic-item">
+            <img
+              src="photos/21.jpg"
+              alt="לילי ומילה נוסעות בקרטינג על הדשא וצוחקות בטירוף"
+              loading="lazy"
+              style="object-position: center 25%;"
+              data-lightbox
+              data-caption="קרטינג על הדשא: צחוק פרוע ומהירות שלא מאושרת ע״י משרד התחבורה."
+            />
+            <figcaption>אימון נהיגה מתקדם בקרטינג.</figcaption>
+          </figure>
+
+          <figure class="photo-frame photo-mosaic-item">
+            <img
+              src="photos/27.jpg"
+              alt="פיקניק בשדה פרגים בקרדיגני לבבות תואמים עם כריות"
+              loading="lazy"
+              style="object-position: center 25%;"
+              data-lightbox
+              data-caption="קרדיגני לבבות תואמים, שדה פרגים וכריות — הגן הכי שווה בארץ."
+            />
+            <figcaption>קרדיגנים תואמים, פרגים וכריות.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PERSONAL LOVE LETTER FROM GAL -->
+    <section id="letter" class="editorial-section letter-section">
+      <div class="container">
+        <div class="letter-card reveal">
+          <div class="letter-ornament" aria-hidden="true">✦ 32 ✦</div>
+          <div class="kicker kicker-center">טור אישי • מהעורך הראשי</div>
+          <h2 class="headline-lg letter-title">לאישה המושלמת שלי</h2>
+
+          <div class="letter-hero-photo">
+            <figure class="photo-frame photo-letter-main">
+              <img
+                src="photos/41.jpg"
+                alt="צללית רומנטית בשקיעה על חוף הים, גל ולילי מסתכלים זה על זה"
+                loading="lazy"
+                style="object-position: center 35%;"
+                data-lightbox
+                data-caption="שקיעה על הים — רק את, אני וכל החיים שעוד לפנינו."
+              />
+            </figure>
+          </div>
+
+          <div class="letter-body">
+            <p class="letter-salutation">לילי אהובתי,</p>
+            <p>
+              מזל טוב ליום הולדת 32! בין כל הצחוקים בגיליון הזה — על זה שאת אף פעם לא זמינה בטלפון, על העגלות שמתמלאות מעצמן ב-Shein, Alo ו-Next, על האולטרסאונדים של ימי שישי, על הכת שלך ועל זה שאת נרדמת עם ריר והטלפון דולק — יש אמת אחת פשוטה שגדולה יותר מכל כותרת: <strong>את פשוט האישה המושלמת שלי</strong>.
+            </p>
+            <p>
+              את משוגעת, מצחיקה, כיפית, חמה, טוטאלית ומלאת לב. הדרך שבה את דואגת לבית שלנו, מבשלת, משקיעה בכל פרט קטן, והופכת את הבית למקום הכי שמח בעולם — היא לא מובנת מאליה לרגע. ולראות אותך כאמא של מילה? זו המתנה הכי מרגשת שיש לי בחיים. איך היא מסתכלת עלייך, צוחקת איתך והולכת אחרייך לכל מקום (ביחד עם פיץ, כמובן) — אין אמא כמוך בעולם.
+            </p>
+            <p>
+              אני מאחל לך שבשנה ה-32 שלך תמשיכי לצחוק בקול רם, ליהנות מהחיים, להיות בדיוק מי שאת — קצת מעופפת, הכי יפה שיש, ומלאת קסם. תודה שאת השותפה שלי לכל שטות, לכל טיול ולכל רגע קטן בבית.
+            </p>
+            <p class="letter-closing">
+              אוהבים אותך עד אינסוף — מילה, פיץ ואני.
+            </p>
+            <div class="letter-signature">
+              <span>תמיד שלך,</span>
+              <strong>גל</strong>
+            </div>
+          </div>
+
+          <div class="letter-strip">
+            <figure class="photo-frame photo-strip-item">
+              <img
+                src="photos/32.jpg"
+                alt="נשיקה רומנטית בשעת זהב בבגדים לבנים"
+                loading="lazy"
+                style="object-position: center 35%;"
+                data-lightbox
+                data-caption="בלבן בשעת זהב — רגעים קטנים של אושר גדול."
+              />
+            </figure>
+            <figure class="photo-frame photo-strip-item">
+              <img
+                src="photos/38.jpg"
+                alt="נשיקה רומנטית בשקיעה על החוף כשפיץ על הידיים"
+                loading="lazy"
+                style="object-position: center 22%;"
+                data-lightbox
+                data-caption="נשיקה בשקיעה על החוף — ופיץ כמובן באמצע הפריים."
+              />
+            </figure>
+            <figure class="photo-frame photo-strip-item">
+              <img
+                src="photos/47.jpg"
+                alt="נשיקה רומנטית במים הטורקיזיים של תאילנד"
+                loading="lazy"
+                style="object-position: center 30%;"
+                data-lightbox
+                data-caption="תאילנד: מים טורקיז ואנחנו."
+              />
+            </figure>
+            <figure class="photo-frame photo-strip-item">
+              <img
+                src="photos/49.jpg"
+                alt="הליכה יד ביד בלבן בריזורט Keemala בתאילנד"
+                loading="lazy"
+                style="object-position: center 50%;"
+                data-lightbox
+                data-caption="Keemala, תאילנד: יד ביד אל תוך כל ההרפתקאות הבאות."
+              />
+            </figure>
+          </div>
+
+          <div class="milla-reaction milla-reaction-centered">
+            <span class="milla-reaction-tag">מילה אומרת</span>
+            <p>״גההההה״ — מילה</p>
+          </div>
+
+          <div class="letter-cta">
+            <button type="button" class="btn-celebrate" data-confetti="letter">
+              הפעילי חגיגת 32 🥂
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: INTERACTIVE PHOTO GALLERY -->
+    <section id="gallery" class="editorial-section gallery-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="kicker">מוסף הצילום • ארכיון נבחר</div>
+          <h2 class="headline-lg">גלריית הרגעים הגדולה</h2>
+          <p class="deck">
+            לחצי על קטגוריה כדי לסנן, או הקישי על כל תמונה לפתיחה במסך מלא.
+          </p>
+        </div>
+
+        <div class="gallery-filters reveal" role="tablist" aria-label="סינון גלריית תמונות">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">הכל</button>
+          <button type="button" class="filter-btn" data-filter="family" role="tab" aria-selected="false">משפחה</button>
+          <button type="button" class="filter-btn" data-filter="cult" role="tab" aria-selected="false">מנהיגת הכת</button>
+          <button type="button" class="filter-btn" data-filter="couple" role="tab" aria-selected="false">גל ולילי</button>
+          <button type="button" class="filter-btn" data-filter="funny" role="tab" aria-selected="false">הרגעים המצחיקים</button>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- CLOSING KICKER -->
+    <section class="closing-kicker reveal" aria-label="סיום">
+      <div class="container">
+        <div class="milla-reaction milla-reaction-centered closing-kicker-card">
+          <span class="milla-reaction-tag">מילה אומרת</span>
+          <p>״מילה, מי בטלפון?״</p>
+          <p>״טאטא״ — מילה</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Colophon / Footer -->
+  <footer class="colophon">
+    <div class="container">
+      <div class="colophon-brand" dir="ltr">THE LILI TIMES</div>
+      <p class="colophon-text">
+        מהדורת אספנים ליום הולדת 32 • יום ראשון, 20 בדצמבר 2026
+      </p>
+      <p class="colophon-credit">
+        נכתב, נערך וצולם באהבה אינסופית ע״י גל • כל הזכויות שמורות למלכת הבית
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" id="backToTop" class="back-to-top" aria-label="חזרה לראש העמוד">
+    <span aria-hidden="true">↑</span>
+  </button>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="תצוגת תמונה במסך מלא" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="סגירה">✕</button>
+      <div class="lightbox-counter" id="lightboxCounter" dir="ltr">1 / 1</div>
+
+      <button type="button" class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="התמונה הקודמת">
+        <span aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="התמונה הבאה">
+        <span aria-hidden="true">‹</span>
+      </button>
+
+      <div class="lightbox-stage">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
