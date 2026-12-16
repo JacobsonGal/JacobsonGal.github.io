@@ -329,6 +329,148 @@
   renderGallery('all');
 
   /* ========================================================================
+     PRINTED MAGAZINE VERSIONS TAB MENU (V1 / V2 / V3)
+     ======================================================================== */
+  const MAGAZINE_VERSIONS = {
+    v1: { label: 'V1 Classic Times', pages: 6 },
+    v2: { label: 'V2 Vogue Chic (מהדורת הדפוס)', pages: 6 },
+    v3: { label: 'V3 Warm Scrapbook', pages: 6 },
+  };
+
+  const versionTabs = Array.from(document.querySelectorAll('.version-tab'));
+  const versionPanels = new Map(
+    Array.from(document.querySelectorAll('[data-version-panel]')).map((panel) => [
+      panel.dataset.versionPanel,
+      panel,
+    ])
+  );
+  const renderedVersions = new Set();
+
+  function buildVersionItems(versionKey) {
+    const meta = MAGAZINE_VERSIONS[versionKey];
+    if (!meta) return [];
+    return Array.from({ length: meta.pages }, (_, i) => {
+      const pageNum = i + 1;
+      return {
+        src: `versions/${versionKey}/page-${pageNum}.jpg`,
+        alt: `${meta.label} — עמוד ${pageNum} מתוך ${meta.pages}`,
+        caption: `${meta.label} • עמוד ${pageNum} מתוך ${meta.pages}`,
+      };
+    });
+  }
+
+  function renderVersionPanel(versionKey) {
+    if (renderedVersions.has(versionKey)) return;
+    const panel = versionPanels.get(versionKey);
+    const meta = MAGAZINE_VERSIONS[versionKey];
+    if (!panel || !meta) return;
+
+    const items = buildVersionItems(versionKey);
+    const grid = document.createElement('div');
+    grid.className = 'version-pages-grid';
+
+    items.forEach((item, index) => {
+      const card = document.createElement('figure');
+      card.className = 'version-page-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `פתיחת ${item.alt} במסך מלא`);
+
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.alt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+
+      const cap = document.createElement('figcaption');
+      cap.className = 'version-page-caption';
+      cap.innerHTML = `<span>עמוד ${index + 1} מתוך ${meta.pages}</span><span class="version-page-zoom">לחצי להגדלה</span>`;
+
+      card.appendChild(img);
+      card.appendChild(cap);
+
+      const openHandler = () => openLightbox(items, index);
+      card.addEventListener('click', openHandler);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openHandler();
+        }
+      });
+
+      grid.appendChild(card);
+    });
+
+    panel.innerHTML = '';
+    panel.appendChild(grid);
+    renderedVersions.add(versionKey);
+  }
+
+  function selectVersion(versionKey, { updateHash = false, scrollToSection = false } = {}) {
+    if (!MAGAZINE_VERSIONS[versionKey]) return;
+
+    renderVersionPanel(versionKey);
+
+    versionTabs.forEach((tab) => {
+      const isActive = tab.dataset.version === versionKey;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', String(isActive));
+      tab.tabIndex = isActive ? 0 : -1;
+    });
+
+    versionPanels.forEach((panel, key) => {
+      panel.hidden = key !== versionKey;
+    });
+
+    if (updateHash && window.location.hash !== `#${versionKey}`) {
+      history.replaceState(null, '', `#${versionKey}`);
+    }
+
+    if (scrollToSection) {
+      const section = document.getElementById('versions');
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  versionTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      selectVersion(tab.dataset.version, { updateHash: true });
+    });
+
+    tab.addEventListener('keydown', (e) => {
+      let nextIdx = null;
+      // RTL tablist: ArrowRight moves to previous tab, ArrowLeft moves to next tab
+      if (e.key === 'ArrowRight') nextIdx = (idx - 1 + versionTabs.length) % versionTabs.length;
+      if (e.key === 'ArrowLeft') nextIdx = (idx + 1) % versionTabs.length;
+      if (e.key === 'Home') nextIdx = 0;
+      if (e.key === 'End') nextIdx = versionTabs.length - 1;
+      if (nextIdx !== null) {
+        e.preventDefault();
+        const nextTab = versionTabs[nextIdx];
+        nextTab.focus();
+        selectVersion(nextTab.dataset.version, { updateHash: true });
+      }
+    });
+  });
+
+  function syncVersionFromHash(scrollIfMatched) {
+    const hashKey = window.location.hash.replace('#', '').toLowerCase();
+    if (MAGAZINE_VERSIONS[hashKey]) {
+      selectVersion(hashKey, { updateHash: false, scrollToSection: scrollIfMatched });
+      return true;
+    }
+    return false;
+  }
+
+  if (!syncVersionFromHash(true)) {
+    selectVersion('v2', { updateHash: false });
+  }
+
+  window.addEventListener('hashchange', () => {
+    syncVersionFromHash(true);
+  });
+
+  /* ========================================================================
      FULLSCREEN LIGHTBOX (EDITORIAL PHOTOS + GALLERY PHOTOS)
      ======================================================================== */
   const lightbox = document.getElementById('lightbox');
