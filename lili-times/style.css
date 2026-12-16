@@ -546,6 +546,29 @@ button {
   margin-top: 22px;
 }
 
+.editor-quote {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-right: 2px solid var(--gold);
+  background: rgba(251, 248, 242, 0.72);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.editor-quote p {
+  margin: 0 0 4px;
+  font-family: var(--font-headline);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.editor-quote footer {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
 .milla-reaction {
   margin-top: 16px;
   padding: 12px 16px;
@@ -857,6 +880,135 @@ button {
 .letter-closing {
   font-weight: 700;
   margin-top: 22px;
+}
+
+.letter-signoff {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-headline);
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--accent);
+}
+
+.letter-ps {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   PRINTED MAGAZINE VERSIONS TAB MENU
+   ========================================================================== */
+
+.version-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.version-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--paper-elevated);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.version-tab:hover {
+  border-color: var(--ink);
+}
+
+.version-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.version-tab.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  box-shadow: 0 6px 18px rgba(22, 22, 22, 0.14);
+}
+
+.version-tab-name {
+  font-family: var(--font-masthead);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.version-tab-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fffaf4;
+}
+
+.version-tab.active .version-tab-badge {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.version-panel[hidden] {
+  display: none;
+}
+
+.version-pages-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.version-page-card {
+  background: var(--paper-elevated);
+  border: 1px solid var(--rule);
+  padding: 8px;
+  box-shadow: var(--shadow-photo);
+  cursor: zoom-in;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.version-page-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(22, 22, 22, 0.12);
+}
+
+.version-page-card img {
+  width: 100%;
+  aspect-ratio: 1240 / 1754;
+  object-fit: cover;
+  background: var(--paper-tinted);
+}
+
+.version-page-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 4px 3px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.version-page-zoom {
+  font-size: 0.74rem;
+  color: var(--accent);
+  font-weight: 500;
 }
 
 .letter-signature {
@@ -1230,6 +1382,11 @@ button {
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
   }
+
+  .version-pages-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
 }
 
 @media (min-width: 960px) {
@@ -1269,6 +1426,11 @@ button {
   .gallery-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 18px;
+  }
+
+  .version-pages-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
   }
 
   .lightbox-prev {
