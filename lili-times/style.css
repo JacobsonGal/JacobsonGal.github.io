@@ -904,6 +904,409 @@ button {
 }
 
 /* ==========================================================================
+   GIFT REVEAL SECTION (SPA VOUCHER + ANIMATED UGG SHOWCASE)
+   ========================================================================== */
+
+.gift-section {
+  background: linear-gradient(180deg, #f1e9da 0%, var(--paper) 100%);
+}
+
+.gift-box-shell {
+  max-width: 860px;
+  margin-inline: auto;
+  background: var(--paper-elevated);
+  border: 1px solid var(--gold);
+  box-shadow: var(--shadow-paper);
+  overflow: hidden;
+}
+
+.gift-teaser {
+  padding: 36px 22px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top center, rgba(197, 155, 95, 0.14), transparent 65%),
+    var(--paper-elevated);
+}
+
+.gift-seal {
+  font-family: var(--font-masthead);
+  font-size: 1.25rem;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.gift-teaser-title {
+  margin-bottom: 8px;
+}
+
+.gift-teaser-sub {
+  margin: 0 0 22px;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+}
+
+.btn-gift {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 30px;
+  background: linear-gradient(135deg, var(--accent) 0%, #73232c 55%, #a2783d 100%);
+  color: #fffaf4;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  font-size: 1.04rem;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(140, 47, 57, 0.28), 0 0 0 3px rgba(197, 155, 95, 0.2);
+  transition: transform 180ms ease, box-shadow 200ms ease, filter 180ms ease;
+}
+
+.btn-gift:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 30px rgba(140, 47, 57, 0.34), 0 0 0 4px rgba(197, 155, 95, 0.32);
+}
+
+.btn-gift:active {
+  transform: scale(0.98);
+}
+
+/* Curtain / Envelope Unfold Panel */
+.gift-reveal-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease;
+}
+
+.gift-reveal-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.gift-reveal-inner {
+  overflow: hidden;
+  padding: 0 18px;
+  transition: padding 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gift-reveal-panel.is-open .gift-reveal-inner {
+  padding: 28px 18px 34px;
+  border-top: 2px dashed var(--gold);
+}
+
+.gift-card-header {
+  text-align: center;
+  margin-bottom: 24px;
+  scroll-margin-top: 74px;
+}
+
+.gift-card-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.gift-card-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: clamp(1.55rem, 6vw, 2.2rem);
+  color: var(--accent);
+}
+
+.gifts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Gift 1: Spa Voucher Ticket */
+.spa-voucher {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #fffdf9 0%, #f5ecdc 100%);
+  border: 1.5px solid var(--gold);
+  outline: 1px solid rgba(140, 47, 57, 0.25);
+  outline-offset: -6px;
+  border-radius: var(--radius-md);
+  padding: 24px 22px;
+  box-shadow: 0 10px 24px rgba(22, 22, 22, 0.07);
+}
+
+.voucher-notch {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--paper-elevated);
+  border: 1.5px solid var(--gold);
+  transform: translateY(-50%);
+}
+
+.voucher-notch-right {
+  right: -10px;
+}
+
+.voucher-notch-left {
+  left: -10px;
+}
+
+.voucher-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.voucher-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.voucher-title {
+  margin: 0 0 10px;
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: 1.42rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.voucher-details {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.voucher-stub {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.voucher-stub-code {
+  font-family: var(--font-masthead);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+.voucher-stub-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* Gift 2: UGG Showcase + Shoe Animation */
+.ugg-showcase {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: 20px 18px;
+  box-shadow: 0 10px 24px rgba(22, 22, 22, 0.07);
+}
+
+.ugg-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.ugg-title {
+  margin: 0 0 4px;
+  font-family: var(--font-masthead);
+  font-weight: 900;
+  font-size: 1.32rem;
+  color: var(--ink);
+}
+
+.ugg-subtitle {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.ugg-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid rgba(197, 155, 95, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  overflow: hidden;
+  min-height: 220px;
+}
+
+.ugg-shoe-img {
+  width: min(100%, 270px);
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+  will-change: transform, opacity;
+}
+
+.ugg-shoe-img.is-dropping {
+  animation: shoeDropBounce 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ugg-shoe-img.is-idle {
+  animation: shoeIdleFloat 3.4s ease-in-out infinite;
+}
+
+.ugg-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 248, 232, 0.72) 48%,
+    rgba(197, 155, 95, 0.32) 52%,
+    transparent 72%
+  );
+  transform: translateX(-140%);
+  pointer-events: none;
+}
+
+.ugg-stage.is-shining .ugg-shine {
+  animation: shoeShineSweep 900ms ease-out 380ms forwards;
+}
+
+.ugg-sparkle {
+  position: absolute;
+  color: var(--gold);
+  font-size: 1rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ugg-sparkle-1 {
+  top: 14px;
+  right: 18px;
+}
+
+.ugg-sparkle-2 {
+  top: 26px;
+  left: 22px;
+  font-size: 0.85rem;
+}
+
+.ugg-sparkle-3 {
+  bottom: 16px;
+  right: 28px;
+  font-size: 0.9rem;
+}
+
+.ugg-stage.is-shining .ugg-sparkle {
+  animation: sparklePop 1.4s ease-in-out infinite;
+}
+
+.ugg-stage.is-shining .ugg-sparkle-2 {
+  animation-delay: 260ms;
+}
+
+.ugg-stage.is-shining .ugg-sparkle-3 {
+  animation-delay: 520ms;
+}
+
+.ugg-angles {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ugg-angle-btn {
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--paper);
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.ugg-angle-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+@keyframes shoeDropBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(-90px) rotate(-14deg) scale(0.84);
+  }
+  52% {
+    opacity: 1;
+    transform: translateY(10px) rotate(4deg) scale(1.03);
+  }
+  74% {
+    transform: translateY(-8px) rotate(-2.5deg) scale(0.99);
+  }
+  88% {
+    transform: translateY(3px) rotate(1deg) scale(1.005);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes shoeIdleFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-1.6deg);
+  }
+}
+
+@keyframes shoeShineSweep {
+  0% {
+    transform: translateX(-140%);
+  }
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes sparklePop {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22) rotate(18deg);
+  }
+}
+
+/* ==========================================================================
    PRINTED MAGAZINE VERSIONS TAB MENU
    ========================================================================== */
 
@@ -1340,6 +1743,19 @@ button {
     transform: none;
     transition: none;
   }
+  .gift-reveal-panel,
+  .gift-reveal-inner {
+    transition: none;
+  }
+  .ugg-shoe-img.is-dropping,
+  .ugg-shoe-img.is-idle,
+  .ugg-stage.is-shining .ugg-shine,
+  .ugg-stage.is-shining .ugg-sparkle {
+    animation: none;
+  }
+  .ugg-stage.is-shining .ugg-sparkle {
+    opacity: 0.7;
+  }
 }
 
 /* ==========================================================================
@@ -1371,6 +1787,19 @@ button {
 
   .letter-card {
     padding: 52px 48px;
+  }
+
+  .gift-teaser {
+    padding: 44px 36px;
+  }
+
+  .gift-reveal-panel.is-open .gift-reveal-inner {
+    padding: 34px 32px 40px;
+  }
+
+  .gifts-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
   }
 
   .letter-strip {

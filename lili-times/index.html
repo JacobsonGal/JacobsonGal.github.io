@@ -59,6 +59,7 @@
         <li><a href="#balabusta" class="nav-link">הבלבוסטה</a></li>
         <li><a href="#cult" class="nav-link">הכת של אמא</a></li>
         <li><a href="#letter" class="nav-link">מכתב מגל</a></li>
+        <li><a href="#gift" class="nav-link">המתנה 🎁</a></li>
         <li><a href="#versions" class="nav-link">גרסאות המגזין</a></li>
         <li><a href="#gallery" class="nav-link">גלריית הרגעים</a></li>
       </ul>
@@ -652,7 +653,84 @@
       </div>
     </section>
 
-    <!-- SECTION 7: PRINTED MAGAZINE VERSIONS -->
+    <!-- SECTION 7: GIFT REVEAL -->
+    <section id="gift" class="editorial-section gift-section">
+      <div class="container">
+        <div class="gift-box-shell reveal">
+          <div class="gift-teaser">
+            <div class="gift-seal" aria-hidden="true">✦ 🎁 ✦</div>
+            <div class="kicker kicker-center">הפתעת יום הולדת 32</div>
+            <h2 class="headline-lg gift-teaser-title">מוכנה לפתוח את המתנה?</h2>
+            <p class="gift-teaser-sub">לחיצה אחת וההפתעה נפתחת.</p>
+            <button
+              type="button"
+              id="giftRevealBtn"
+              class="btn-gift"
+              aria-expanded="false"
+              aria-controls="giftRevealPanel"
+            >
+              לחצי למתנה 🎁
+            </button>
+          </div>
+
+          <div id="giftRevealPanel" class="gift-reveal-panel" aria-hidden="true">
+            <div class="gift-reveal-inner">
+              <div class="gift-card-header">
+                <span class="gift-card-eyebrow">גיליון 32 • מהדורת מתנות</span>
+                <h3 class="gift-card-title">שולח לך את המתנה 🎁</h3>
+              </div>
+
+              <div class="gifts-grid">
+                <!-- GIFT 1: SPA VOUCHER TICKET -->
+                <article class="spa-voucher" aria-label="שובר יום ספא זוגי">
+                  <div class="voucher-notch voucher-notch-right" aria-hidden="true"></div>
+                  <div class="voucher-notch voucher-notch-left" aria-hidden="true"></div>
+                  <div class="voucher-main">
+                    <div class="voucher-kicker">שובר מתנה זוגי • מתנה מס׳ 1</div>
+                    <h4 class="voucher-title">יום ספא זוגי במלון דן ירושלים</h4>
+                    <p class="voucher-details">עיסוי זוגי וארוחת בוקר (רק אני ואת 💆‍♀️)</p>
+                  </div>
+                  <div class="voucher-stub">
+                    <span class="voucher-stub-code" dir="ltr">VIP • 32</span>
+                    <span class="voucher-stub-label">תקף לשנינו בלבד</span>
+                  </div>
+                </article>
+
+                <!-- GIFT 2: UGG DISQUETTE HERITAGE CHESTNUT -->
+                <article class="ugg-showcase" aria-label="UGG Disquette Heritage בצבע Chestnut">
+                  <div class="ugg-header">
+                    <div class="voucher-kicker">מתנה מס׳ 2</div>
+                    <h4 class="ugg-title" dir="ltr">UGG Disquette Heritage</h4>
+                    <p class="ugg-subtitle">בצבע <span dir="ltr">Chestnut</span></p>
+                  </div>
+
+                  <div class="ugg-stage" id="uggStage">
+                    <span class="ugg-sparkle ugg-sparkle-1" aria-hidden="true">✦</span>
+                    <span class="ugg-sparkle ugg-sparkle-2" aria-hidden="true">✦</span>
+                    <span class="ugg-sparkle ugg-sparkle-3" aria-hidden="true">✧</span>
+                    <div class="ugg-shine" aria-hidden="true"></div>
+                    <img
+                      id="uggShoeImg"
+                      class="ugg-shoe-img"
+                      src="assets/ugg-1.jpg"
+                      alt="UGG Disquette Heritage בצבע Chestnut"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <div class="ugg-angles" role="group" aria-label="זוויות צפייה בנעל">
+                    <button type="button" class="ugg-angle-btn active" data-ugg-src="assets/ugg-1.jpg">זווית 1</button>
+                    <button type="button" class="ugg-angle-btn" data-ugg-src="assets/ugg-2.jpg">זווית 2</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: PRINTED MAGAZINE VERSIONS -->
     <section id="versions" class="editorial-section section-tinted versions-section">
       <div class="container">
         <div class="section-header reveal">

@@ -680,6 +680,73 @@
   });
 
   /* ========================================================================
+     GIFT REVEAL INTERACTION & ANIMATED UGG SHOWCASE
+     ======================================================================== */
+  const giftRevealBtn = document.getElementById('giftRevealBtn');
+  const giftRevealPanel = document.getElementById('giftRevealPanel');
+  const uggStage = document.getElementById('uggStage');
+  const uggShoeImg = document.getElementById('uggShoeImg');
+  const uggAngleButtons = Array.from(document.querySelectorAll('.ugg-angle-btn'));
+  let shoeIdleTimer = null;
+
+  function triggerShoeEntrance() {
+    if (!uggShoeImg || !uggStage) return;
+    clearTimeout(shoeIdleTimer);
+    uggShoeImg.classList.remove('is-dropping', 'is-idle');
+    uggStage.classList.remove('is-shining');
+    // Force reflow so re-clicking restarts the drop & shine animations cleanly
+    void uggShoeImg.offsetWidth;
+    uggShoeImg.classList.add('is-dropping');
+    uggStage.classList.add('is-shining');
+    shoeIdleTimer = setTimeout(() => {
+      uggShoeImg.classList.remove('is-dropping');
+      uggShoeImg.classList.add('is-idle');
+    }, 980);
+  }
+
+  if (giftRevealBtn && giftRevealPanel) {
+    giftRevealBtn.addEventListener('click', () => {
+      launchConfetti();
+      const wasOpen = giftRevealPanel.classList.contains('is-open');
+      if (!wasOpen) {
+        giftRevealPanel.classList.add('is-open');
+        giftRevealPanel.setAttribute('aria-hidden', 'false');
+        giftRevealBtn.setAttribute('aria-expanded', 'true');
+      }
+      if (uggShoeImg) uggShoeImg.loading = 'eager';
+      triggerShoeEntrance();
+    });
+  }
+
+  if (uggShoeImg) {
+    const uggLightboxItems = [
+      {
+        src: 'assets/ugg-1.jpg',
+        alt: 'UGG Disquette Heritage בצבע Chestnut — זווית 1',
+        caption: 'UGG Disquette Heritage בצבע Chestnut',
+      },
+      {
+        src: 'assets/ugg-2.jpg',
+        alt: 'UGG Disquette Heritage בצבע Chestnut — זווית 2',
+        caption: 'UGG Disquette Heritage בצבע Chestnut',
+      },
+    ];
+
+    uggAngleButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        uggAngleButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        uggShoeImg.src = btn.dataset.uggSrc;
+        uggShoeImg.dataset.angleIndex = String(idx);
+      });
+    });
+
+    uggShoeImg.addEventListener('click', () => {
+      const idx = Number(uggShoeImg.dataset.angleIndex || 0);
+      openLightbox(uggLightboxItems, idx);
+    });
+  }
+
+  /* ========================================================================
      SCROLL PROGRESS, BACK TO TOP, ACTIVE NAV, REVEAL OBSERVER
      ======================================================================== */
   const readingProgress = document.getElementById('readingProgress');
