@@ -1067,6 +1067,20 @@ button {
   justify-content: center;
 }
 
+.voucher-banner {
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid rgba(197, 155, 95, 0.45);
+}
+
+.voucher-banner img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
 .voucher-kicker {
   font-size: 0.74rem;
   font-weight: 700;
