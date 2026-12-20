@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>THE LILI TIMES — המשחק 🎈 מהדורת יום הולדת 32</title>
+<meta name="description" content="משחק יום ההולדת האינטראקטיבי של THE LILI TIMES: 32 בלונים, גלגל פינוקים, חידון המערכת ועוגה עם נרות." />
+<meta name="theme-color" content="#F7F3EB" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#f7f3eb;--paper-elevated:#fbf8f2;--paper-tinted:#efe9dc;
+  --ink:#161616;--ink-soft:#4e473e;--ink-muted:#766d61;
+  --rule:#d5cbb8;--rule-dark:#1f1d1a;--accent:#8c2f39;--accent-dark:#6f232b;
+  --gold:#c59b5f;--gold-soft:rgba(197,155,95,.22);
+  --rose:#d9a08f;--rose-deep:#b76e79;--purple:#7b5ea7;--purple-soft:#a78bca;
+  --font-masthead:'Playfair Display',Georgia,'Times New Roman',serif;
+  --font-headline:'Frank Ruhl Libre',Georgia,serif;
+  --font-body:'Heebo',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);min-height:100vh;overflow-x:hidden}
+.container{max-width:880px;margin:0 auto;padding:0 18px 70px}
+.masthead{text-align:center;padding:26px 18px 14px;border-bottom:3px double var(--rule-dark)}
+.edition-meta{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--ink-muted);border-bottom:1px solid var(--rule);padding-bottom:8px;flex-wrap:wrap}
+.masthead h1{font-family:var(--font-masthead);font-weight:900;font-size:clamp(2rem,8vw,3.6rem);letter-spacing:.02em;margin-top:10px}
+.masthead .sub{color:var(--ink-soft);font-size:.95rem}
+.back{display:inline-block;margin:14px 0 0;color:var(--accent);text-decoration:none;font-weight:700;font-size:.9rem}
+.back:hover{text-decoration:underline}
+.stage{display:none;animation:fade .45s ease}
+.stage.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{text-align:center;color:var(--accent);font-weight:700;letter-spacing:.06em;font-size:.85rem;margin:30px 0 6px}
+h2.headline{font-family:var(--font-headline);font-weight:900;text-align:center;font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.2}
+.lede{text-align:center;color:var(--ink-soft);max-width:620px;margin:12px auto 0;line-height:1.7}
+.big32{font-family:var(--font-masthead);font-weight:900;font-size:clamp(6rem,30vw,11rem);line-height:1;text-align:center;
+  background:linear-gradient(160deg,var(--rose) 0%,var(--rose-deep) 45%,var(--gold) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;margin:8px 0 0}
+.btn{display:block;margin:26px auto 0;background:var(--accent);color:#fff;border:none;cursor:pointer;
+  font-family:var(--font-body);font-weight:700;font-size:1.1rem;padding:15px 38px;border-radius:999px;
+  box-shadow:0 8px 22px rgba(140,47,57,.28);transition:transform .15s,background .15s}
+.btn:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.meter{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:26px auto 0;max-width:700px}
+.meter .cell{background:var(--paper-elevated);border:1px solid var(--rule);border-top:3px solid var(--gold);
+  padding:12px 16px;text-align:center;min-width:130px;flex:1}
+.meter .v{font-family:var(--font-headline);font-weight:900;font-size:1.35rem;color:var(--accent)}
+.meter .l{font-size:.8rem;color:var(--ink-muted);margin-top:2px}
+/* balloons */
+.progress{text-align:center;font-weight:700;color:var(--ink-soft);margin-top:14px}
+.progress b{color:var(--accent);font-size:1.2rem}
+.sky{position:relative;height:62vh;min-height:430px;margin-top:10px;overflow:hidden;
+  background:linear-gradient(180deg,#f3ecdd, var(--paper));border:1px solid var(--rule)}
+.balloon{position:absolute;width:64px;height:80px;border:none;cursor:pointer;background:transparent;
+  animation:float ease-in-out infinite alternate;-webkit-tap-highlight-color:transparent}
+.balloon .b{display:block;width:56px;height:68px;margin:0 auto;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;
+  box-shadow:inset -8px -10px 16px rgba(0,0,0,.14), inset 8px 10px 14px rgba(255,255,255,.45)}
+.balloon .s{display:block;width:1px;height:26px;background:var(--ink-muted);margin:0 auto;opacity:.6}
+.balloon:active{transform:scale(.92)}
+@keyframes float{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-16px) rotate(2deg)}}
+.pop-word{position:absolute;transform:translate(-50%,-50%);font-family:var(--font-headline);font-weight:900;
+  color:var(--accent-dark);background:var(--paper-elevated);border:1px solid var(--gold);
+  padding:5px 13px;border-radius:999px;white-space:nowrap;pointer-events:none;z-index:5;
+  animation:wordup 1.6s ease forwards;box-shadow:0 6px 18px rgba(22,22,22,.12)}
+@keyframes wordup{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}18%{opacity:1;transform:translate(-50%,-60%) scale(1.05)}
+  100%{opacity:0;transform:translate(-50%,-150%) scale(1)}}
+.words-found{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:16px}
+.words-found span{background:var(--gold-soft);border:1px solid var(--gold);color:var(--ink-soft);
+  font-size:.82rem;font-weight:500;padding:4px 11px;border-radius:999px}
+.modal{position:fixed;inset:0;background:rgba(22,22,22,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.on{display:flex}
+.modal .card{background:var(--paper-elevated);border:2px solid var(--gold);max-width:440px;width:100%;
+  padding:34px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal .card h3{font-family:var(--font-headline);font-weight:900;font-size:1.6rem;color:var(--accent)}
+.modal .card p{color:var(--ink-soft);line-height:1.7;margin-top:10px}
+/* wheel */
+.wheel-wrap{position:relative;width:min(82vw,360px);margin:28px auto 0}
+.wheel{width:100%;aspect-ratio:1;border-radius:50%;border:10px solid var(--rule-dark);
+  transition:transform 4.2s cubic-bezier(.12,.8,.08,1);position:relative;overflow:hidden}
+.wheel .seg{position:absolute;inset:0}
+.wheel .seg span{position:absolute;top:6%;right:50%;transform:translateX(50%);width:44%;text-align:center;
+  font-weight:700;font-size:.78rem;line-height:1.25;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.pointer{position:absolute;top:-16px;right:50%;transform:translateX(50%);z-index:3;font-size:2rem;color:var(--accent)}
+.hub{position:absolute;top:50%;right:50%;transform:translate(50%,-50%);width:74px;height:74px;border-radius:50%;
+  background:var(--paper-elevated);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-masthead);font-weight:900;font-size:1.5rem;color:var(--accent);z-index:2}
+.coupon{max-width:480px;margin:26px auto 0;background:var(--paper-elevated);border:2px dashed var(--gold);
+  padding:26px;text-align:center;display:none}
+.coupon.on{display:block;animation:fade .5s ease}
+.coupon .tag{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.08em}
+.coupon h3{font-family:var(--font-headline);font-weight:900;font-size:1.7rem;margin-top:6px}
+.coupon p{color:var(--ink-soft);line-height:1.7;margin-top:8px}
+.coupon .fine{font-size:.78rem;color:var(--ink-muted);margin-top:14px;border-top:1px solid var(--rule);padding-top:10px}
+/* quiz */
+.qbox{max-width:640px;margin:26px auto 0;background:var(--paper-elevated);border:1px solid var(--rule);
+  border-top:4px solid var(--accent);padding:28px 24px}
+.qbox .qnum{color:var(--ink-muted);font-size:.82rem;font-weight:700;letter-spacing:.06em}
+.qbox h3{font-family:var(--font-headline);font-weight:900;font-size:1.45rem;line-height:1.35;margin-top:6px}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{background:var(--paper);border:1.5px solid var(--rule);padding:14px 16px;text-align:right;cursor:pointer;
+  font-family:var(--font-body);font-size:1rem;font-weight:500;border-radius:6px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--gold)}
+.opt.right{background:#e7f2e4;border-color:#5b8c5a}
+.opt.wrong{background:#f7e3e3;border-color:var(--accent)}
+.react{min-height:52px;text-align:center;color:var(--accent-dark);font-weight:700;line-height:1.6;margin-top:16px}
+/* finale */
+.cake{font-size:5.2rem;text-align:center;margin-top:6px;line-height:1}
+.candles{display:flex;justify-content:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.candle{background:none;border:none;cursor:pointer;font-size:2.5rem;line-height:1;padding:4px;transition:transform .15s}
+.candle:hover{transform:scale(1.12)}
+.candle.out{filter:grayscale(1);opacity:.45}
+.wish{max-width:520px;margin:24px auto 0;text-align:center}
+.wish input{width:100%;padding:14px 16px;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper-elevated);
+  font-family:var(--font-body);font-size:1rem;text-align:center}
+.letter{max-width:640px;margin:30px auto 0;background:var(--paper-elevated);border:1px solid var(--rule);
+  border-top:4px solid var(--gold);padding:32px 28px;line-height:1.95;color:var(--ink-soft);display:none}
+.letter.on{display:block;animation:fade .6s ease}
+.letter h3{font-family:var(--font-headline);font-weight:900;color:var(--ink);font-size:1.5rem;text-align:center;margin-bottom:14px}
+.letter .sign{text-align:left;font-weight:700;color:var(--accent-dark);margin-top:16px}
+.footer{text-align:center;color:var(--ink-muted);font-size:.85rem;margin-top:56px;border-top:1px solid var(--rule);padding-top:18px;line-height:1.8}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+.sound{position:fixed;bottom:16px;left:16px;z-index:40;background:var(--paper-elevated);border:1px solid var(--rule);
+  border-radius:999px;width:46px;height:46px;font-size:1.15rem;cursor:pointer}
+@media (max-width:560px){.sky{height:58vh}.balloon{width:54px}.balloon .b{width:47px;height:58px}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<header class="masthead">
+  <div class="edition-meta">
+    <span>גיליון אספנים מס׳ 32</span>
+    <span dir="ltr">www.lozminabatelefon.com</span>
+    <span>מחיר: משלוח מ-Alo</span>
+  </div>
+  <h1 dir="ltr">THE LILI TIMES</h1>
+  <p class="sub">מדור המשחקים • מהדורת יום הולדת 32 • יום ראשון, 20 בדצמבר 2026</p>
+  <a class="back" href="index.html">→ חזרה למגזין</a>
+</header>
+
+<div class="container">
+
+  <!-- STAGE 1: INTRO -->
+  <section class="stage on" id="s-intro">
+    <p class="kicker">✦ משחק אינטראקטיבי בלעדי למערכת ✦</p>
+    <div class="big32">32</div>
+    <h2 class="headline">לילי, המערכת הכינה לך משחק</h2>
+    <p class="lede">משוגעת, מצחיקה, כיפית — והאישה המושלמת. לפני שאת פותחת את המתנה,
+      תצטרכי לעבור את מבחן המערכת: לפוצץ 32 בלונים, לסובב את גלגל הפינוקים,
+      לענות על חידון שרק קוראת נאמנה של המגזין תעבור — ולכבות נרות.</p>
+    <div class="meter">
+      <div class="cell"><div class="v">4%</div><div class="l">סיכוי שתעני לטלפון</div></div>
+      <div class="cell"><div class="v">1.8 שניות</div><div class="l">מענה ל״הגיעה חבילה מ-Next״</div></div>
+      <div class="cell"><div class="v">11/10</div><div class="l">רמת בלבוסטה ובישול סירים</div></div>
+      <div class="cell"><div class="v">אינסוף</div><div class="l">אהבה של גל, מילה ופיץ</div></div>
+    </div>
+    <button class="btn" onclick="go('s-balloons');startBalloons()">לחצי להתחיל 🎈</button>
+  </section>
+
+  <!-- STAGE 2: BALLOONS -->
+  <section class="stage" id="s-balloons">
+    <p class="kicker">שלב 1 • מבצע הליום</p>
+    <h2 class="headline">פוצצי את כל 32 הבלונים</h2>
+    <p class="lede">גל ניפח הלילה בלונים עד שנגמר לו ההליום בבלון ה־17.
+      את תסיימי את העבודה — בכל בלון מסתתרת מילה מהמגזין.</p>
+    <p class="progress">פוצצת <b id="popCount">0</b> מתוך 32</p>
+    <div class="sky" id="sky"></div>
+    <div class="words-found" id="wordsFound"></div>
+    <button class="btn" id="toWheel" disabled onclick="go('s-wheel')">לגלגל הפינוקים 🎡</button>
+  </section>
+
+  <!-- STAGE 3: WHEEL -->
+  <section class="stage" id="s-wheel">
+    <p class="kicker">שלב 2 • מדור המתנות</p>
+    <h2 class="headline">גלגל הפינוקים של לילי</h2>
+    <p class="lede">סיבוב אחד על חשבון המערכת. מה שיוצא — גל חייב לקיים.
+      <span id="bonusNote" style="display:none;color:var(--accent);font-weight:700">ועוד סיבוב בונוס מהבלון ה־17!</span></p>
+    <div class="wheel-wrap">
+      <div class="pointer">▼</div>
+      <div class="wheel" id="wheel"></div>
+      <div class="hub">32</div>
+    </div>
+    <button class="btn" id="spinBtn" onclick="spin()">סובבי 🎡</button>
+    <div class="coupon" id="coupon">
+      <div class="tag">✦ שובר פינוק רשמי • THE LILI TIMES ✦</div>
+      <h3 id="couponTitle"></h3>
+      <p id="couponText"></p>
+      <p class="fine">תקף לשנינו בלבד • VIP 32 • אין החזרות, גל חתום על זה</p>
+    </div>
+    <button class="btn" id="toQuiz" style="display:none" onclick="go('s-quiz');startQuiz()">לחידון המערכת 🧠</button>
+  </section>
+
+  <!-- STAGE 4: QUIZ -->
+  <section class="stage" id="s-quiz">
+    <p class="kicker">שלב 3 • חידון המערכת</p>
+    <h2 class="headline">כמה את מכירה את עצמך?</h2>
+    <p class="lede">שאלות מתוך כתבות הגיליון. ציון מושלם מזכה בתואר ״מנהיגת הכת״ — שכבר יש לך.</p>
+    <div class="qbox">
+      <div class="qnum" id="qNum"></div>
+      <h3 id="qText"></h3>
+      <div class="opts" id="qOpts"></div>
+      <p class="react" id="qReact"></p>
+      <button class="btn" id="qNext" style="display:none;margin-top:6px" onclick="nextQ()">השאלה הבאה ←</button>
+    </div>
+  </section>
+
+  <!-- STAGE 5: FINALE -->
+  <section class="stage" id="s-finale">
+    <p class="kicker">✦ 32 ✦</p>
+    <h2 class="headline">עברת את מבחן המערכת!</h2>
+    <p class="lede" id="scoreLine"></p>
+    <div class="cake">🎂</div>
+    <p class="lede">בקשי משאלה, ואז כבי את כל הנרות בלחיצה.</p>
+    <div class="wish">
+      <input id="wishInput" type="text" placeholder="המשאלה שלך לשנה ה־32… (סודית, רק בינינו)" maxlength="120" />
+    </div>
+    <div class="candles" id="candles"></div>
+    <p class="progress" id="candleLine"></p>
+    <div class="letter" id="letter">
+      <h3>לאישה המושלמת שלי</h3>
+      <p>אהבת חיי! 😍 מזל טוב לאישה שלי, השותפה שלי, החברה הכי טובה שלי ❤️</p>
+      <p>מאחל לך שכל מה שתרצי בחיים יתגשם, שתמשיכי להיות האדם הכי טוב שיש —
+        הילדה המשוגעת, המטורפת והמצחיקה הזאת שכולם מטורפים עליה, בת הזוג הכי טובה,
+        שווה, מכילה, זורמת, צודקת, חכמה, מפנקת, תומכת ומקבלת את הבעיות שלי 😊</p>
+      <p>האמא הכי טובה בעולם (אמאאא כוסיייתת), שלא יכולתי לבקש אמא יותר טובה לילדים שלי —
+        לא פלא שכמו כל מי שמכיר אותך, גם הילדים שלך מכורים אלייך ברמה של כת 🤩</p>
+      <p>מאחל לנו שהמשפחה שלנו תתרחב עד שנהיה 20 בני אדם ו־17 בעלי חיים בדיוק כמו שאת רוצה,
+        שנמשיך לצחוק כל הזמן ולהיות מטורפים, מטומטמים וילדים ביחד עם הילדים,
+        שנטייל בכל העולם למקומות חדשים, ושכולנו נהיה בריאים ושלמים כל החיים 🙏</p>
+      <p>יום הולדת שמח אשתי אהובתי, לילי מאמו שלו יעקובסון הראשונה לשמה ❤️❤️</p>
+      <p>נ.ב. מילה מבקשת להוסיף: ״עוגגגגההההה״<br/>
+         נ.נ.ב. ״מילה, מי בטלפון?״ מילה: ״טאטא״</p>
+      <p class="sign">— גל, העורך הראשי</p>
+      <button class="btn" onclick="location.href='index.html#gift'">ועכשיו למתנה 🎁</button>
+    </div>
+  </section>
+
+  <p class="footer">THE LILI TIMES • מהדורת אספנים ליום הולדת 32<br/>
+    נכתב, נערך ותוכנת באהבה אינסופית ע״י גל • כל הזכויות שמורות למלכת הבית</p>
+</div>
+
+<div class="modal" id="modal17">
+  <div class="card">
+    <h3>🎈 הבלון ה־17!</h3>
+    <p>בדיוק כאן נגמר לגל ההליום הלילה, באמצע ניפוח הבלונים שלך.
+      את המשכת מעבר לזה — אז מגיע לך <b>סיבוב בונוס</b> בגלגל הפינוקים.</p>
+    <button class="btn" onclick="document.getElementById('modal17').classList.remove('on')">מגיע לי 😌</button>
+  </div>
+</div>
+<button class="sound" id="soundBtn" title="צלילים" onclick="toggleSound()">🔊</button>
+
+<script>
+const $=id=>document.getElementById(id);
+let soundOn=true, audioCtx=null;
+function beep(f,d=.12,type='sine',g=.06){ if(!soundOn)return;
+  try{ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator(),gn=audioCtx.createGain();
+    o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(g,audioCtx.currentTime);
+    gn.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+d);
+    o.connect(gn).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);
+  }catch(e){} }
+function toggleSound(){soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊':'🔇';}
+function go(id){document.querySelectorAll('.stage').forEach(s=>s.classList.remove('on'));
+  $(id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+
+/* confetti */
+const cv=$('confetti'),cx=cv.getContext('2d');let parts=[];
+function resize(){cv.width=innerWidth;cv.height=innerHeight;}addEventListener('resize',resize);resize();
+function confetti(n=90){const cols=['#b76e79','#d9a08f','#7b5ea7','#c59b5f','#8c2f39','#f7f3eb'];
+  for(let i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,
+    w:6+Math.random()*7,h:8+Math.random()*8,vy:2+Math.random()*3,vx:-1.5+Math.random()*3,
+    r:Math.random()*Math.PI,vr:-.1+Math.random()*.2,c:cols[i%cols.length]});
+  if(!confetti.run){confetti.run=true;requestAnimationFrame(tick);}}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.y<cv.height+30);
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);
+    cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();}
+  if(parts.length)requestAnimationFrame(tick);else confetti.run=false;}
+
+/* balloons */
+const WORDS=['משוגעת','מצחיקה','כיפית','האישה המושלמת','מלכת הבית','בלבוסטה על סטרואידים',
+ 'מנהיגת הכת','אמאאא כוסית','״עוגגגגההההה״','״טאטא״','״עוט צת צת״','״אמ אמ״',
+ '״אוייייי, הנהההההה״','Speed Racer','פחית גולדסטאר','Alo Yoga','Shein','Next',
+ 'סירים של סבתא','בלבוסטה 11/10','אהבה אינסוף','לילי איירליינס','בנדנות תואמות',
+ 'קרדיגן לבבות','פיץ שומר הראש','גל המממן','20 בני אדם','17 בעלי חיים',
+ 'לילי מאמו שלו','יעקובסון הראשונה לשמה','יום ספא זוגי','UGG Chestnut'];
+const COLORS=['#d9a08f','#b76e79','#7b5ea7','#a78bca','#e8e2d4','#c59b5f','#8c2f39','#e6c9c0'];
+let popped=0,balloonsStarted=false,bonusSpin=false;
+function startBalloons(){ if(balloonsStarted)return; balloonsStarted=true;
+  const sky=$('sky'),W=sky.clientWidth,H=sky.clientHeight;
+  const order=[...WORDS.keys()].sort(()=>Math.random()-.5);
+  order.forEach((wi,i)=>{
+    const b=document.createElement('button');b.className='balloon';b.setAttribute('aria-label','בלון');
+    b.style.right=(4+Math.random()*86)+'%';b.style.top=(2+Math.random()*72)+'%';
+    b.style.animationDuration=(2.2+Math.random()*2.4)+'s';
+    b.innerHTML='<span class="b" style="background:'+COLORS[i%COLORS.length]+'"></span><span class="s"></span>';
+    b.onclick=()=>pop(b,WORDS[wi]);sky.appendChild(b);});
+}
+function pop(b,word){ const sky=$('sky'),r=b.getBoundingClientRect(),sr=sky.getBoundingClientRect();
+  b.remove();popped++;$('popCount').textContent=popped;
+  beep(500+popped*18,.09,'triangle',.09);setTimeout(()=>beep(900+popped*14,.07,'sine',.05),40);
+  const w=document.createElement('div');w.className='pop-word';w.textContent=word;
+  w.style.right=(sr.right-r.left-r.width/2)+'px';w.style.top=(r.top-sr.top)+'px';
+  sky.appendChild(w);setTimeout(()=>w.remove(),1650);
+  const chip=document.createElement('span');chip.textContent=word;$('wordsFound').appendChild(chip);
+  if(popped===17){bonusSpin=true;$('bonusNote').style.display='inline';
+    setTimeout(()=>$('modal17').classList.add('on'),650);confetti(60);}
+  if(popped===32){confetti(160);$('toWheel').disabled=false;
+    $('toWheel').textContent='כל 32 פוצצו! לגלגל הפינוקים 🎡';}
+  localStorage.setItem('lili32-popped',popped);
+}
+
+/* wheel */
+const PRIZES=[
+ {t:'יום ספא זוגי 💆‍♀️',d:'עיסוי זוגי וארוחת בוקר — רק את ואני. המתנה מס׳ 1 מהמגזין, עכשיו גם עם חותמת רשמית של הגלגל.'},
+ {t:'מסלול UGG 👢',d:'מדידת ה־UGG Disquette Heritage בצבע Chestnut על מסלול דוגמנות בסלון, עם קהל של מילה ופיץ.'},
+ {t:'שנת מושב נוסע 😴',d:'נסיעה שלמה בטסלה שבה מותר להירדם עם ריר והטלפון דולק — בלי הערות מהנהג.'},
+ {t:'הזמנת Alo בלי רגשות אשם 🛍️',d:'עגלה אחת ב־Alo / Shein / Next, בלי ״שוב הזמנת?!״. השליח כבר יודע את הקוד בעל פה.'},
+ {t:'קפה שישי ☕',d:'אחרי האולטרסאונד של שישי — קפה על גל, בלי ״רק נקפוץ לבדוק״ נוסף באותו בוקר.'},
+ {t:'יום חופש מהבלבוסטה 🍳',d:'הסירים נחים: גל מבשל, מנקה ומפרק את הבית. את רק עוצמת עיניים ״לשנייה״.'},
+ {t:'ערב כת 🎬',d:'סרט לבחירת מנהיגת הכת, בנדנות תואמות חובה, פיץ בכוננות מאחור.'},
+ {t:'ערב גולדסטאר 🍺',d:'סט נייבי של Alo + פחית גולדסטאר: האיזון המושלם בין לוס אנג׳לס לתל אביב.'}];
+const SEG_COLORS=['#8c2f39','#b76e79','#7b5ea7','#c59b5f','#6f232b','#a78bca','#d9a08f','#4e473e'];
+let spinsLeft=1,rotation=0,spinning=false;
+(function buildWheel(){const w=$('wheel');const n=PRIZES.length,step=360/n;
+  w.style.background='conic-gradient('+PRIZES.map((p,i)=>
+    SEG_COLORS[i]+' '+(i*step)+'deg '+((i+1)*step)+'deg').join(',')+')';
+  PRIZES.forEach((p,i)=>{const s=document.createElement('div');s.className='seg';
+    s.style.transform='rotate('+(i*step+step/2)+'deg)';
+    s.innerHTML='<span>'+p.t+'</span>';w.appendChild(s);});
+})();
+function spin(){ if(spinning)return;
+  if(spinsLeft<=0 && bonusSpin){spinsLeft=1;bonusSpin=false;}
+  if(spinsLeft<=0)return;
+  spinning=true;spinsLeft--;$('spinBtn').disabled=true;
+  const idx=Math.floor(Math.random()*PRIZES.length),step=360/PRIZES.length;
+  const target=360*6+(360-(idx*step+step/2));
+  rotation+=target-(rotation%360);$('wheel').style.transform='rotate('+rotation+'deg)';
+  let ticks=0;const iv=setInterval(()=>{beep(700,.04,'square',.025);if(++ticks>26)clearInterval(iv);},150);
+  setTimeout(()=>{spinning=false;const p=PRIZES[idx];
+    $('couponTitle').textContent=p.t;$('couponText').textContent=p.d;
+    $('coupon').classList.add('on');confetti(110);beep(880,.25,'sine',.08);
+    localStorage.setItem('lili32-coupon',p.t);
+    if(bonusSpin){$('spinBtn').disabled=false;$('spinBtn').textContent='סיבוב בונוס מהבלון ה־17 🎈';}
+    else{$('spinBtn').style.display='none';}
+    $('toQuiz').style.display='block';
+  },4400);
+}
+
+/* quiz */
+const QUIZ=[
+ {q:'הודעת ״הגיעה חבילה מ-Next״ נשלחת ללילי. תוך כמה זמן מגיע מענה?',
+  o:['3–5 ימי עסקים','1.8 שניות','מחר בבוקר','היא לא ליד הטלפון'],
+  a:1,r:'נכון! שיחה רגילה: 4% הצלחה. חבילה מ-Next: מהירות של סוחר בורסה.'},
+ {q:'מה המסורת הקבועה של לילי בימי שישי בבוקר?',
+  o:['קניית חלות ופרחים','אולטרסאונד — רק לבדוק שהכול בסדר','שנת בלבוסטה עד הצהריים','קרטינג במהירות מופרזת'],
+  a:1,r:'״בוא נקפוץ רק לבדוק שהכול בסדר, שתי דקות ואנחנו בקפה״ — מהדורת החרדות החמודה בהיסטוריה.'},
+ {q:'מי חברי הכת הרשומים של אמא?',
+  o:['גל ומילה','מילה ופיץ, וגל בתפקיד המממן','פיץ והשליח של הדואר','כל השכונה'],
+  a:1,r:'מילה ופיץ המאמינים הנאמנים, גל מממן. מנוי לכל החיים.'},
+ {q:'״מילה, מי בטלפון?״ — מה מילה עונה?',
+  o:['״עוט צת צת״','״אמ אמ״','״טאטא״','״עוגגגגההההה״'],
+  a:2,r:'טאטא! והתרגום הרשמי עדיין בדרך.'},
+ {q:'מה רמת הבלבוסטה ובישול הסירים במדד לילי הרשמי?',
+  o:['7/10','10/10','11/10','סטטוס סוללה: 1%'],
+  a:2,r:'11/10 — סירים לגדוד, בית מבריק, ואז כיבוי מערכות פתאומי עם הטלפון דולק.'},
+ {q:'מה שתי המתנות במהדורת המתנות של הגיליון?',
+  o:['יום ספא זוגי ו־UGG Disquette בצבע Chestnut','טיסה לאגם גארדה וחליפת Speed Racer','סט נייבי של Alo ופחית גולדסטאר','קרדיגן לבבות ובנדנה'],
+  a:0,r:'ספא זוגי עם ארוחת בוקר + UGG Chestnut. VIP 32, תקף לשנינו בלבד.'},
+ {q:'עד כמה המשפחה תתרחב לפי מכתב העורך הראשי?',
+  o:['5 בני אדם וכלב','20 בני אדם ו־17 בעלי חיים','כת שלמה עם סניפים','כמה שייכנס בטסלה'],
+  a:1,r:'20 בני אדם ו־17 בעלי חיים, בדיוק כמו שאת רוצה. גל חתום על זה.'}];
+let qi=0,score=0,quizStarted=false;
+function startQuiz(){ if(quizStarted)return;quizStarted=true;showQ(); }
+function showQ(){const item=QUIZ[qi];
+  $('qNum').textContent='שאלה '+(qi+1)+' מתוך '+QUIZ.length+' • ניקוד: '+score;
+  $('qText').textContent=item.q;$('qReact').textContent='';$('qNext').style.display='none';
+  const box=$('qOpts');box.innerHTML='';
+  item.o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.onclick=()=>answer(b,i);box.appendChild(b);});}
+function answer(btn,i){const item=QUIZ[qi];
+  [...$('qOpts').children].forEach((b,j)=>{b.disabled=true;
+    if(j===item.a)b.classList.add('right');else if(j===i)b.classList.add('wrong');});
+  if(i===item.a){score++;beep(990,.18,'sine',.08);confetti(35);}
+  else beep(220,.25,'sawtooth',.05);
+  $('qReact').textContent=(i===item.a?'✅ ':'😅 ')+item.r;
+  $('qNext').style.display='block';
+  $('qNext').textContent=qi===QUIZ.length-1?'לעוגה 🎂':'השאלה הבאה ←';}
+function nextQ(){ qi++;
+  if(qi<QUIZ.length)showQ();
+  else{ $('scoreLine').textContent='ציון המערכת: '+score+' מתוך '+QUIZ.length+
+    (score===QUIZ.length?' — ציון מושלם, מנהיגת הכת הרשמית! 👑':
+     score>=5?' — מרשים, כמעט מנהיגת כת. אה רגע, את כבר.':
+     ' — המערכת סולחת, את עדיין האישה המושלמת.');
+    localStorage.setItem('lili32-score',score);go('s-finale');startCandles();confetti(140);} }
+
+/* candles */
+let candlesLeft=0,candlesStarted=false;
+function startCandles(){ if(candlesStarted)return;candlesStarted=true;
+  const box=$('candles');candlesLeft=8;
+  for(let i=0;i<8;i++){const c=document.createElement('button');c.className='candle';
+    c.textContent='🕯️';c.setAttribute('aria-label','נר');
+    c.onclick=()=>{if(c.classList.contains('out'))return;c.classList.add('out');
+      beep(600+Math.random()*300,.1,'sine',.05);candlesLeft--;updateCandles();};
+    box.appendChild(c);}
+  updateCandles();}
+function updateCandles(){
+  $('candleLine').innerHTML=candlesLeft>0
+    ?'נשארו <b>'+candlesLeft+'</b> נרות דולקים'
+    :'כל הנרות כבו! המשאלה בדרך ✨';
+  if(candlesLeft===0){confetti(220);beep(1046,.4,'sine',.09);
+    const wish=$('wishInput').value.trim();
+    if(wish)localStorage.setItem('lili32-wish',wish);
+    setTimeout(()=>{$('letter').classList.add('on');
+      $('letter').scrollIntoView({behavior:'smooth'});},700);}}
+</script>
+</body>
+</html>
