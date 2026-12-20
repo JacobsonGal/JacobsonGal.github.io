@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>מה שגל חושב 💌 — THE LILI TIMES</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@ h2{font-family:"Frank Ruhl Libre",serif;font-size:1.9rem;color:var(--burg);borde
 .tl{border-inline-start:2px solid var(--gold);padding-inline-start:20px}
 .tl div{margin:18px 0}.tl b{color:var(--burg)}
 table{width:100%;border-collapse:collapse;background:#fffdf8}td,th{padding:10px;border-bottom:1px solid #e5d9c3;text-align:right}
-.reveal{opacity:0;transform:translateY(18px);transition:.7s}.reveal.on{opacity:1;transform:none}
+html.js .reveal{opacity:0;transform:translateY(18px);transition:.7s}html.js .reveal.on{opacity:1;transform:none}
 .close{text-align:center;font-family:"Frank Ruhl Libre",serif;font-size:1.4rem;margin-top:50px}
 a{color:var(--burg)}
 .awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
@@ -163,8 +163,13 @@ el.style.transition='opacity .15s';
 <p style="text-align:center"><a href="index.html">← חזרה למגזין</a> · <a href="game.html">למשחק 🎈</a></p>
 </div>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const revealEls=document.querySelectorAll('.reveal');
+const showAll=()=>revealEls.forEach(el=>el.classList.add('on'));
+if('IntersectionObserver' in window){
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -40px 0px'});
+revealEls.forEach(el=>io.observe(el));
+setTimeout(showAll,3000);
+}else{showAll()}
 document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;let s=null;
 const step=t=>{if(!s)s=t;const p=Math.min(1,(t-s)/1600);el.textContent=Math.round(n*p).toLocaleString('he-IL');if(p<1)requestAnimationFrame(step)};
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){requestAnimationFrame(step);o.disconnect()}}).observe(el)});
