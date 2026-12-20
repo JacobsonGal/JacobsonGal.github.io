@@ -20,14 +20,15 @@
   <style>
     /* ===== Trio: game / chat report / gift ===== */
     html{scroll-behavior:smooth}
-    .trio-cta-band{background:linear-gradient(180deg,#7a2731,#8c2f39 55%,#7a2731);border-top:3px double #c59b5f;border-bottom:3px double #c59b5f;padding:16px 12px 18px;text-align:center}
-    .trio-cta-kicker{color:#e8cf9f;font-size:.82rem;letter-spacing:.14em;margin-bottom:10px;font-weight:700}
-    .trio-cta-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:860px;margin:0 auto}
-    .trio-cta{position:relative;overflow:hidden;display:inline-flex;flex-direction:column;align-items:center;gap:1px;flex:1 1 150px;max-width:260px;padding:12px 18px 11px;border-radius:999px;border:2px solid #c59b5f;background:#f7f3eb;color:#6f232b;font-family:'Frank Ruhl Libre',Georgia,serif;font-weight:900;font-size:1.12rem;line-height:1.25;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.2,.9,.3,1.4),box-shadow .35s ease,background .35s ease,color .35s ease,border-color .35s ease;-webkit-tap-highlight-color:transparent}
-    .trio-cta small{font-family:'Heebo',sans-serif;font-weight:500;font-size:.78rem;opacity:.75}
+    .trio-cta-band{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:900;width:min(94vw,640px);background:linear-gradient(180deg,rgba(122,39,49,.96),rgba(140,47,57,.96));border:2px solid #c59b5f;outline:1px solid rgba(232,207,159,.6);outline-offset:-6px;border-radius:999px;padding:9px 10px;box-shadow:0 18px 42px rgba(40,10,14,.42);text-align:center;transition:opacity .55s ease,transform .55s cubic-bezier(.3,.8,.3,1),visibility .55s}
+    .trio-cta-band.trio-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-50%) translateY(90px) scale(.96)}
+    .trio-cta-kicker{display:none}
+    .trio-cta-row{display:flex;flex-wrap:nowrap;gap:8px;justify-content:center}
+    .trio-cta{position:relative;overflow:hidden;display:inline-flex;flex-direction:column;align-items:center;gap:0;flex:1 1 0;min-width:0;padding:9px 6px 8px;white-space:nowrap;border-radius:999px;border:2px solid #c59b5f;background:#f7f3eb;color:#6f232b;font-family:'Frank Ruhl Libre',Georgia,serif;font-weight:900;font-size:1.02rem;line-height:1.25;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.2,.9,.3,1.4),box-shadow .35s ease,background .35s ease,color .35s ease,border-color .35s ease;-webkit-tap-highlight-color:transparent}
+    .trio-cta small{font-family:'Heebo',sans-serif;font-weight:500;font-size:.68rem;opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis}
     .trio-cta .trio-cta-emoji{display:inline-block;transition:transform .35s cubic-bezier(.2,.9,.3,1.6)}
     .trio-cta::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
-    .trio-cta:hover,.trio-cta:focus-visible{transform:translateY(-4px) scale(1.03);background:#6f232b;color:#f7f3eb;border-color:#e8cf9f;box-shadow:0 14px 30px rgba(0,0,0,.38),0 0 0 3px rgba(197,155,95,.35)}
+    .trio-cta:hover,.trio-cta:focus-visible{transform:translateY(-3px) scale(1.04);background:#6f232b;color:#f7f3eb;border-color:#e8cf9f;box-shadow:0 14px 30px rgba(0,0,0,.38),0 0 0 3px rgba(197,155,95,.35)}
     .trio-cta:hover::after,.trio-cta:focus-visible::after{left:120%}
     .trio-cta:hover .trio-cta-emoji{transform:translateY(-2px) rotate(-8deg) scale(1.25)}
     .trio-cta:active{transform:translateY(-1px) scale(.98);transition-duration:.12s}
@@ -53,7 +54,8 @@
     @keyframes trioFlash{0%{box-shadow:0 0 0 0 rgba(197,155,95,0)}25%{box-shadow:0 0 0 6px rgba(197,155,95,.75),0 22px 44px rgba(111,35,43,.35);transform:translateY(-6px) scale(1.035)}55%{box-shadow:0 0 0 3px rgba(197,155,95,.45)}100%{box-shadow:0 0 0 0 rgba(197,155,95,0);transform:translateY(0) scale(1)}}
     .trio-flash{animation:trioFlash 1.5s ease .15s both;border-color:#c59b5f!important}
     #giftBox{scroll-margin-top:84px}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trio-card{opacity:1;transform:none;transition:none}.trio-cta,.trio-card-emoji,.trio-cta .trio-cta-emoji{transition:none}.trio-flash{animation:none}}
+    .back-to-top{bottom:calc(98px + env(safe-area-inset-bottom,0px))!important}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trio-card{opacity:1;transform:none;transition:none}.trio-cta,.trio-card-emoji,.trio-cta .trio-cta-emoji{transition:none}.trio-flash{animation:none}.trio-cta-band{transition:opacity .2s ease,visibility .2s}.trio-cta-band.trio-hidden{transform:translateX(-50%)}}
   </style>
 </head>
 <body>
@@ -88,15 +90,6 @@
     </div>
   </header>
 
-  <!-- Trio CTAs: game / chat report / gift -->
-  <div class="trio-cta-band">
-    <div class="trio-cta-kicker">✦ שלוש הפתעות מהמערכת ✦</div>
-    <div class="trio-cta-row">
-      <a class="trio-cta" href="#card-game" data-trio-target="card-game"><span><span class="trio-cta-emoji">🎈</span> המשחק</span><small>32 בלונים וגלגל פינוקים</small></a>
-      <a class="trio-cta trio-cta--ghost" href="#card-report" data-trio-target="card-report"><span><span class="trio-cta-emoji">💌</span> מה שגל חושב</span><small>דוח האהבה מהוואטסאפ</small></a>
-      <a class="trio-cta" href="#card-gift" data-trio-target="card-gift"><span><span class="trio-cta-emoji">🎁</span> המתנה</span><small>מוכנה לפתוח?</small></a>
-    </div>
-  </div>
 
   <!-- Sticky Newspaper Section Navigation -->
   <nav class="section-nav" aria-label="מדורי העיתון">
@@ -972,6 +965,16 @@
   </div>
 
   <script src="app.js"></script>
+  <!-- Trio CTAs: game / chat report / gift -->
+  <div class="trio-cta-band" id="trioCtaBand" aria-label="קיצורי דרך להפתעות">
+    <div class="trio-cta-kicker">✦ שלוש הפתעות מהמערכת ✦</div>
+    <div class="trio-cta-row">
+      <a class="trio-cta" href="#card-game" data-trio-target="card-game"><span><span class="trio-cta-emoji">🎈</span> המשחק</span><small>32 בלונים</small></a>
+      <a class="trio-cta trio-cta--ghost" href="#card-report" data-trio-target="card-report"><span><span class="trio-cta-emoji">💌</span> מה שגל חושב</span><small>דוח האהבה</small></a>
+      <a class="trio-cta" href="#card-gift" data-trio-target="card-gift"><span><span class="trio-cta-emoji">🎁</span> המתנה</span><small>מוכנה לפתוח?</small></a>
+    </div>
+  </div>
+
   <script>
     (function () {
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1002,6 +1005,21 @@
         cards.forEach(function (c) { io.observe(c); });
       } else {
         cards.forEach(function (c) { c.classList.add("trio-in"); });
+      }
+      var band = document.getElementById("trioCtaBand");
+      var giftSection = document.getElementById("gift");
+      if (band && giftSection) {
+        var ticking = false;
+        function updateBand() {
+          ticking = false;
+          var top = giftSection.getBoundingClientRect().top;
+          band.classList.toggle("trio-hidden", top < window.innerHeight * 0.72);
+        }
+        window.addEventListener("scroll", function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(updateBand); }
+        }, { passive: true });
+        window.addEventListener("resize", updateBand);
+        updateBand();
       }
     })();
   </script>
