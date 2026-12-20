@@ -60,12 +60,13 @@ h2.headline{font-family:var(--font-headline);font-weight:900;text-align:center;f
 .balloon .s{display:block;width:1px;height:26px;background:var(--ink-muted);margin:0 auto;opacity:.6}
 .balloon:active{transform:scale(.92)}
 @keyframes float{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-16px) rotate(2deg)}}
-.pop-word{position:absolute;transform:translate(-50%,-50%);font-family:var(--font-headline);font-weight:900;
+.pop-word{position:absolute;transform:translate(50%,-50%);font-family:var(--font-headline);font-weight:900;
   color:var(--accent-dark);background:var(--paper-elevated);border:1px solid var(--gold);
-  padding:5px 13px;border-radius:999px;white-space:nowrap;pointer-events:none;z-index:5;
-  animation:wordup 1.6s ease forwards;box-shadow:0 6px 18px rgba(22,22,22,.12)}
-@keyframes wordup{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}18%{opacity:1;transform:translate(-50%,-60%) scale(1.05)}
-  100%{opacity:0;transform:translate(-50%,-150%) scale(1)}}
+  padding:5px 13px;border-radius:999px;white-space:normal;max-width:calc(100% - 16px);
+  text-align:center;line-height:1.35;pointer-events:none;z-index:5;
+  animation:wordup 1.9s ease forwards;box-shadow:0 6px 18px rgba(22,22,22,.12)}
+@keyframes wordup{0%{opacity:0;transform:translate(50%,-30%) scale(.7)}14%{opacity:1;transform:translate(50%,-60%) scale(1.05)}
+  82%{opacity:1}100%{opacity:0;transform:translate(50%,-115%) scale(1)}}
 .words-found{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:16px}
 .words-found span{background:var(--gold-soft);border:1px solid var(--gold);color:var(--ink-soft);
   font-size:.82rem;font-weight:500;padding:4px 11px;border-radius:999px}
@@ -301,8 +302,16 @@ function pop(b,word){ const sky=$('sky'),r=b.getBoundingClientRect(),sr=sky.getB
   b.remove();popped++;$('popCount').textContent=popped;
   beep(500+popped*18,.09,'triangle',.09);setTimeout(()=>beep(900+popped*14,.07,'sine',.05),40);
   const w=document.createElement('div');w.className='pop-word';w.textContent=word;
-  w.style.right=(sr.right-r.left-r.width/2)+'px';w.style.top=(r.top-sr.top)+'px';
-  sky.appendChild(w);setTimeout(()=>w.remove(),1650);
+  sky.appendChild(w);
+  /* keep the whole message inside the sky (overflow:hidden) even for
+     edge/top balloons and long phrases on narrow mobile screens */
+  const half=w.offsetWidth/2,pad=8;
+  let cx=sr.right-(r.left+r.width/2);
+  cx=Math.max(half+pad,Math.min(sr.width-half-pad,cx));
+  let cy=r.top-sr.top;
+  cy=Math.max(w.offsetHeight+pad,Math.min(sr.height-pad,cy));
+  w.style.right=cx+'px';w.style.top=cy+'px';
+  setTimeout(()=>w.remove(),1950);
   const chip=document.createElement('span');chip.textContent=word;$('wordsFound').appendChild(chip);
   if(popped===17){bonusSpin=true;$('bonusNote').style.display='inline';
     setTimeout(()=>$('modal17').classList.add('on'),650);confetti(60);}
